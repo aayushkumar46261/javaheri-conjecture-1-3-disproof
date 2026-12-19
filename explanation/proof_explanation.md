@@ -31,7 +31,7 @@ Putting Claims A and D together gives $N(2, 9) = 2 \neq 3 = N^{\ast}(2, 9)$, **d
 3. Therefore $0 \le \sin(\pi/n) \le \sin(\pi/4) = \frac{\sqrt{2}}{2}$.
 4. Since both sides are nonnegative, squaring preserves the inequality:
 
-   $$\sin^2\!\frac{\pi}{n} \le \left(\frac{\sqrt{2}}{2}\right)^2 = \frac{2}{4} = \frac{1}{2}.$$
+   $$\sin^2\frac{\pi}{n} \le \left(\frac{\sqrt{2}}{2}\right)^2 = \frac{2}{4} = \frac{1}{2}.$$
 
 5. For $n \ge 5$, we have $\pi/n < \pi/4$ strictly, so strict monotonicity gives $\sin(\pi/n) < \sqrt{2}/2$, and squaring two nonnegative numbers preserves strict inequality: $\sin^2(\pi/n) < 1/2$.
 
@@ -41,19 +41,19 @@ Putting Claims A and D together gives $N(2, 9) = 2 \neq 3 = N^{\ast}(2, 9)$, **d
 
 Recall:
 
-$$\mathcal{S}(2, 9) = \left\{ n \in \mathbb{N} : n = 1 \;\text{ or }\; \left( n \ge 2 \text{ and } 100 \le 144 \sin^2\!\frac{\pi}{n} \right) \right\}.$$
+$$\mathcal{S}(2, 9) = \left\lbrace  n \in \mathbb{N} : n = 1  \text{ or }  \left( n \ge 2 \text{ and } 100 \le 144 \sin^2\frac{\pi}{n} \right) \right\rbrace.$$
 
 - **Show $3 \in \mathcal{S}(2, 9)$:**
   $3 \ge 2$, and $\sin(\pi/3) = \sqrt{3}/2$, so
 
-  $$144 \sin^2\!\frac{\pi}{3} = 144 \cdot \frac{3}{4} = 108 \ge 100.$$
+  $$144 \sin^2\frac{\pi}{3} = 144 \cdot \frac{3}{4} = 108 \ge 100.$$
 
   *(In fact, $108 > 100$ strictly!)*
 - **Show every $n \in \mathcal{S}(2, 9)$ satisfies $n \le 3$:**
   - If $n = 1$, then $1 \le 3$.
   - Otherwise $n \ge 2$ and $100 \le 144 \sin^2(\pi/n)$. Suppose for contradiction that $n > 3$, i.e., $n \ge 4$. By Step 1, $\sin^2(\pi/n) \le 1/2$, so
 
-    $$144 \sin^2\!\frac{\pi}{n} \le 144 \cdot \frac{1}{2} = 72 < 100,$$
+    $$144 \sin^2\frac{\pi}{n} \le 144 \cdot \frac{1}{2} = 72 < 100,$$
 
     contradicting $100 \le 144 \sin^2(\pi/n)$!
 - Since $3$ is both in $\mathcal{S}(2, 9)$ and an upper bound for $\mathcal{S}(2, 9)$, it is the **maximum** (and supremum): $N^{\ast}(2, 9) = 3$.
@@ -86,7 +86,7 @@ Set $x = (5, 6, 7)$. Every entry is nonnegative ($5, 6, 7 \ge 0$), and $c = \fra
 Take any $y = (y_1, \dots, y_k) \in [0, \infty)^k$, and let $P = \sum_{i=1}^k y_i^c$.
 1. If $P = 0$, every $y_i = 0$ (since $c > 0$), so $0 \le 0$ holds trivially.
 2. If $P > 0$, rescale $z_i = y_i / P^{1/c}$. Because $F$ is homogeneous, proving the inequality for $y$ is equivalent to proving $SA \le 1$ for $z$, where $\sum z_i^c = 1$, $S = \sum z_i$, and $A = \sum z_i^a z_{i+1}^b$.
-3. For each index $m \in \{1, \dots, k\}$, **duplicate entry $z_m$** right after itself:
+3. For each index $m \in \lbrace 1, \dots, k\rbrace$, **duplicate entry $z_m$** right after itself:
 
    $$\tilde{z}^{(m)} = (z_1, \dots, z_m, z_m, z_{m+1}, \dots, z_k).$$
 

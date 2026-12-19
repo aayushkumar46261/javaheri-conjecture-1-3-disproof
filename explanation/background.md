@@ -6,7 +6,7 @@ This guide introduces every mathematical concept used in our disproof, assuming 
 
 ## 1. Nonnegative Tuples and Cyclic Indexing
 
-- **Definition:** An $n$-tuple of nonnegative real numbers is a list $x = (x_1, x_2, \dots, x_n)$ with $x_i \ge 0$ for every $i \in \{1, \dots, n\}$. With **cyclic indexing** (indices taken modulo $n$), the index after $n$ wraps back to $1$, so $x_{n+1} = x_1$.
+- **Definition:** An $n$-tuple of nonnegative real numbers is a list $x = (x_1, x_2, \dots, x_n)$ with $x_i \ge 0$ for every $i \in \lbrace 1, \dots, n\rbrace$. With **cyclic indexing** (indices taken modulo $n$), the index after $n$ wraps back to $1$, so $x_{n+1} = x_1$.
 - **Intuition:** Imagine placing the numbers $x_1, x_2, \dots, x_n$ in order around a clock face. Every number has a unique clockwise neighbor.
 - **Simple example:** For $n = 3$ and $x = (5, 6, 7)$, the consecutive cyclic pairs $(x_i, x_{i+1})$ are $(5, 6)$, $(6, 7)$, and $(7, 5)$.
 - **How it is used here:** The middle sum $\sum_{i=1}^n x_i^a x_{i+1}^b$ multiplies each entry raised to power $a$ by its clockwise neighbor raised to power $b$. Note that when $a \neq b$, reversing the order around the clock changes the sum!
@@ -66,7 +66,7 @@ This guide introduces every mathematical concept used in our disproof, assuming 
   - $m$ is the **maximum** (in Lean: `IsGreatest S m`) if $m \in S$ and every $n \in S$ satisfies $n \le m$.
   - The **supremum** $\sup S$ (in Lean: `sSup S`) is the *least upper bound* of $S$. When $S$ is nonempty and bounded above in $\mathbb{N}$, its maximum exists and equals $\sup S$.
 - **Intuition:** Think of `max` as the largest element *inside* the set.
-- **Simple example:** For $S = \{1, 2, 3\}$, both $\max S$ and $\sup S$ equal $3$.
+- **Simple example:** For $S = \lbrace 1, 2, 3\rbrace$, both $\max S$ and $\sup S$ equal $3$.
 - **How it is used here:** We define `NVal a b := sSup (ValidLengths a b)` and `NStar a b := sSup (StarSet a b)`. For `(2, 9)` we explicitly prove `IsGreatest (ValidLengths 2 9) 2` and `IsGreatest (StarSet 2 9) 3`, which guarantees `NVal 2 9 = 2` and `NStar 2 9 = 3` cleanly with no edge-case ambiguity.
 
 ---

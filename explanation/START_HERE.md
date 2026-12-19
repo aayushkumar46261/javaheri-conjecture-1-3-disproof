@@ -12,7 +12,7 @@ We proved that **Conjecture 1.3 is false** by finding three explicit all-integer
 
 Our **primary counterexample** is:
 
-- **Exponents:** $a = 2,\; b = 9$ (so $c = \frac{a+b+1}{2} = 6$)
+- **Exponents:** $a = 2, \enspace  b = 9$ (so $c = \frac{a+b+1}{2} = 6$)
 - **Length:** $n = 3$
 - **Test vector:** $(x_1, x_2, x_3) = (5, 6, 7)$
 
@@ -29,7 +29,7 @@ Even better: at $(a, b) = (2, 9)$ and $n = 3$, the constant vector $(1, 1, 1)$ i
 
 Given exponents $a, b \ge 0$ (with $c = (a + b + 1)/2$), consider the cyclic inequality:
 
-$$\sum_{i=1}^n x_i \sum_{i=1}^n x_i^a x_{i+1}^b \;\le\; \left(\sum_{i=1}^n x_i^c\right)^2 \qquad (x_1, \dots, x_n \ge 0, \text{ indices mod } n).$$
+$$\sum_{i=1}^n x_i \sum_{i=1}^n x_i^a x_{i+1}^b  \le  \left(\sum_{i=1}^n x_i^c\right)^2 \qquad (x_1, \dots, x_n \ge 0, \text{ indices mod } n).$$
 
 - Let $N(a, b)$ be the **largest** $n$ for which this inequality holds for **all** nonnegative $n$-tuples.
 - Let $N^{\ast}(a, b)$ be the **largest** $n \ge 1$ satisfying either $n = 1$ or $(a + b - 1)^2 \le 8ab \sin^2(\pi/n)$ — an explicit threshold found by checking the **second derivative (Hessian)** at $(1, 1, \dots, 1)$.
@@ -57,7 +57,7 @@ Javaheri’s local second-variation test ($N^{\ast}$) correctly guarantees when 
    - Therefore `ConjectureMain` is **false**.
 2. **Not established:**
    - We did **not** determine the exact value of $N(1, 4)$ (only $N(1, 4) \le 3$).
-   - We did **not** test whether Conjecture 1.3 holds when restricted to symmetric exponents ($a = b$) or to the triangle region ($b \le a + 1,\; a \le b + 1,\; 1 \le a + b$).
+   - We did **not** test whether Conjecture 1.3 holds when restricted to symmetric exponents ($a = b$) or to the triangle region ($b \le a + 1, \enspace  a \le b + 1, \enspace  1 \le a + b$).
    - Novelty is assessed only relative to arXiv and web searches through December 18, 2026 (see `../research/literature_review.md`).
 
 ---

@@ -21,5 +21,5 @@
 - **`sorry` / `admit`:** Placeholder tactics in Lean that temporarily accept an unproved goal. **Neither appears anywhere in this repository.**
 - **Strict interior (of the threshold):** A parameter pair $(a, b)$ where $(a + b - 1)^2 < 8ab \sin^2(\pi/n)$ holds *strictly* (e.g., `(2, 9)` at $n = 3$, since $100 < 108$).
 - **Supremum (`sSup`):** The least upper bound of a set of numbers; equals the maximum whenever the maximum exists.
-- **Triangle region:** The subset $\{(a, b) \in [0, \infty)^2 : b \le a + 1,\; a \le b + 1,\; 1 \le a + b\}$ where Javaheri’s Proposition 3.1 proves `(1.1)` holds for $n = 4$.
+- **Triangle region:** The subset $\lbrace (a, b) \in [0, \infty)^2 : b \le a + 1, \enspace  a \le b + 1, \enspace  1 \le a + b\rbrace$ where Javaheri’s Proposition 3.1 proves `(1.1)` holds for $n = 4$.
 - **Weighted AM–GM inequality:** For $u, v \ge 0$ and $\alpha, \beta \ge 0$ with $\alpha + \beta = 1$, $u^\alpha v^\beta \le \alpha u + \beta v$.

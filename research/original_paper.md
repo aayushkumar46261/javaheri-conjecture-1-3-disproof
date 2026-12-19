@@ -23,7 +23,7 @@
 | Theorem `1.2` | `\label{thm:upper}` | Section 1 | Second-variation bound $N(a, b) \le N^{\ast}(a, b)$ and strict local maximality |
 | Inequality `(1.3)` | `\label{eq:threshold}` | Section 1 | $(a + b - 1)^2 > 8ab \sin^2(\pi / n)$ |
 | **Conjecture `1.3`** | **`\label{conj:main}`** | **Section 1** | **$N(a, b) = N^{\ast}(a, b)$ for all $a, b \ge 0$ with $a + b \neq 1$** |
-| Triangle region `(1.4)` | `\label{eq:triangle}` | Section 1 | $b \le a + 1,\; a \le b + 1,\; 1 \le a + b$ |
+| Triangle region `(1.4)` | `\label{eq:triangle}` | Section 1 | $b \le a + 1, \enspace  a \le b + 1, \enspace  1 \le a + b$ |
 | Theorem `1.4` | `\label{thm:rays}` | Section 1 | Monotonicity of $N$ along rays from $a + b = 1$ |
 | Theorem `1.5` | `\label{thm:arrangement}` | Section 1 | Rearrangement existence and volume bound |
 | Proposition `3.1` | `\label{prop:n4}` | Section 3 | Inequality `(1.1)` holds for $n = 4$ in the triangle region `(1.4)` |

@@ -6,13 +6,13 @@ From Mohammad Javaheri, *"A new arrangement inequality (revised and extended ver
 
 Let $a, b \ge 0$ be real numbers, and set $c = \frac{a + b + 1}{2}$. For an integer $n \ge 1$ and nonnegative reals $x_1, \dots, x_n \ge 0$ (indices modulo $n$), consider Equation `(1.1)`:
 
-$$\sum_{i=1}^n x_i \sum_{i=1}^n x_i^a x_{i+1}^b \;\le\; \left(\sum_{i=1}^n x_i^c\right)^2.$$
+$$\sum_{i=1}^n x_i \sum_{i=1}^n x_i^a x_{i+1}^b  \le  \left(\sum_{i=1}^n x_i^c\right)^2.$$
 
 Define:
 - **$N(a, b)$:** the largest integer $n \ge 1$ such that `(1.1)` holds for *all* nonnegative $n$-tuples $x_1, \dots, x_n \ge 0$. (When $a + b = 1$, `(1.1)` holds for all $n$, so $N(a, b) = \infty$.)
 - **$N^{\ast}(a, b)$:**
 
-  $$N^{\ast}(a, b) = \max\left\{ n \ge 1 : n = 1 \;\text{ or }\; (a + b - 1)^2 \le 8ab \sin^2\!\frac{\pi}{n} \right\}.$$
+  $$N^{\ast}(a, b) = \max\left\lbrace  n \ge 1 : n = 1  \text{ or }  (a + b - 1)^2 \le 8ab \sin^2\frac{\pi}{n} \right\rbrace.$$
 
 > **Conjecture 1.3 (`conj:main`):**
 > $N(a, b) = N^{\ast}(a, b)$ for all $a, b \ge 0$ with $a + b \neq 1$.
@@ -40,7 +40,7 @@ Conjecture 1.3 asks: **Is the true cutoff always equal to the small-wiggle cutof
 5. Indices are cyclic: $x_{n+1} = x_1$.
 6. $c = \frac{a + b + 1}{2}$ (chosen so both sides have the same total degree $2c = 1 + a + b$).
 
-Notice there is **no** assumption that $a = b$, and **no** assumption that $(a, b)$ lies in the triangle region $b \le a + 1,\; a \le b + 1,\; 1 \le a + b$.
+Notice there is **no** assumption that $a = b$, and **no** assumption that $(a, b)$ lies in the triangle region $b \le a + 1, \enspace  a \le b + 1, \enspace  1 \le a + b$.
 
 ---
 
