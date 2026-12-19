@@ -8,8 +8,8 @@
 ## History of the Problem
 
 1. **2006:** M. Javaheri published *"A new arrangement inequality"* in *J. Inequal. Pure Appl. Math.* 7 (2006), no. 5, Article 162, introducing the cyclic inequality `(1.1)`, proving it for $a = b = 1$ and $n \le 4$, and exhibiting an $n = 9$ counterexample for $a = b = 1$.
-2. **Fall 2006:** O. Hosseini (private communication cited in \cite{javaheri2026}) reported a computer-based argument for $a = b = 1$ and $n = 5, 6, 7$, leaving $n = 8$ open.
-3. **October 24, 2026:** M. Javaheri posted the revised and extended version [arXiv:2610.33653v1](https://arxiv.org/abs/2610.33653v1), settling $N(1, 1) = 8$, establishing the second-variation upper bound $N(a, b) \le N^*(a, b)$ (Theorem 1.2), and formulating **Conjecture 1.3** ($N(a, b) = N^*(a, b)$ for all $a, b \ge 0$ with $a + b \neq 1$).
+2. **Fall 2006:** O. Hosseini (private communication cited in Javaheri (2026)) reported a computer-based argument for $a = b = 1$ and $n = 5, 6, 7$, leaving $n = 8$ open.
+3. **October 24, 2026:** M. Javaheri posted the revised and extended version [arXiv:2610.33653v1](https://arxiv.org/abs/2610.33653v1), settling $N(1, 1) = 8$, establishing the second-variation upper bound $N(a, b) \le N^{\ast}(a, b)$ (Theorem 1.2), and formulating **Conjecture 1.3** ($N(a, b) = N^{\ast}(a, b)$ for all $a, b \ge 0$ with $a + b \neq 1$).
 
 ---
 

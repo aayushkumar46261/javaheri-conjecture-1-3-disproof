@@ -28,12 +28,13 @@ Even better: at $(a, b) = (2, 9)$ and $n = 3$, the constant vector $(1, 1, 1)$ i
 ## What Was the Original Conjecture?
 
 Given exponents $a, b \ge 0$ (with $c = (a + b + 1)/2$), consider the cyclic inequality:
+
 $$\sum_{i=1}^n x_i \sum_{i=1}^n x_i^a x_{i+1}^b \;\le\; \left(\sum_{i=1}^n x_i^c\right)^2 \qquad (x_1, \dots, x_n \ge 0, \text{ indices mod } n).$$
 
 - Let $N(a, b)$ be the **largest** $n$ for which this inequality holds for **all** nonnegative $n$-tuples.
-- Let $N^*(a, b)$ be the **largest** $n \ge 1$ satisfying either $n = 1$ or $(a + b - 1)^2 \le 8ab \sin^2(\pi/n)$ — an explicit threshold found by checking the **second derivative (Hessian)** at $(1, 1, \dots, 1)$.
+- Let $N^{\ast}(a, b)$ be the **largest** $n \ge 1$ satisfying either $n = 1$ or $(a + b - 1)^2 \le 8ab \sin^2(\pi/n)$ — an explicit threshold found by checking the **second derivative (Hessian)** at $(1, 1, \dots, 1)$.
 
-**Conjecture 1.3** claimed: for all $a, b \ge 0$ with $a + b \neq 1$, **$N(a, b) = N^*(a, b)$**.
+**Conjecture 1.3** claimed: for all $a, b \ge 0$ with $a + b \neq 1$, **$N(a, b) = N^{\ast}(a, b)$**.
 
 ---
 
@@ -43,7 +44,7 @@ It is a crystal-clear, published example of a fundamental lesson from Calculus I
 
 > **A strict local maximum is not automatically a global maximum.**
 
-Javaheri’s local second-variation test ($N^*$) correctly guarantees when the inequality *fails* near $(1, \dots, 1)$, so $N(a, b) \le N^*(a, b)$ is always true. Conjecture 1.3 guessed the converse—that if $(1, \dots, 1)$ is a local maximum, then no vector anywhere can violate the inequality. Our counterexample $(2, 9)$ proves that guess is false even in the strict interior where the second variation is strictly negative definite.
+Javaheri’s local second-variation test ($N^{\ast}$) correctly guarantees when the inequality *fails* near $(1, \dots, 1)$, so $N(a, b) \le N^{\ast}(a, b)$ is always true. Conjecture 1.3 guessed the converse—that if $(1, \dots, 1)$ is a local maximum, then no vector anywhere can violate the inequality. Our counterexample $(2, 9)$ proves that guess is false even in the strict interior where the second variation is strictly negative definite.
 
 ---
 

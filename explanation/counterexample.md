@@ -13,7 +13,7 @@ We found three all-integer counterexamples to Conjecture 1.3. The **primary** on
 - $c = \frac{2 + 9 + 1}{2} = 6$ ✓
 - $x = (5, 6, 7)$ has all nonnegative entries ($5, 6, 7 \ge 0$) ✓
 
-### Step 2: Compute $N^*(2, 9)$
+### Step 2: Compute $N^{\ast}(2, 9)$
 Compute the two sides of the threshold condition $(a + b - 1)^2 \le 8ab \sin^2(\pi/n)$:
 - $(a + b - 1)^2 = (2 + 9 - 1)^2 = 10^2 = \mathbf{100}$.
 - $8ab = 8 \cdot 2 \cdot 9 = \mathbf{144}$.
@@ -24,29 +24,35 @@ Now test values of $n$:
 - **$n = 4$:** $\sin(\pi/4) = \frac{\sqrt{2}}{2} \implies \sin^2(\pi/4) = \frac{1}{2} \implies 144 \cdot \frac{1}{2} = \mathbf{72} < 100$ (fails!).
 - **$n \ge 5$:** Since $\sin$ increases on $[0, \pi/2]$ and $0 < \frac{\pi}{n} \le \frac{\pi}{4}$, we have $\sin^2(\pi/n) \le \frac{1}{2}$, so $144 \sin^2(\pi/n) \le 72 < 100$ (fails for every $n \ge 4$!).
 
-Therefore **$N^*(2, 9) = 3$**.
+Therefore **$N^{\ast}(2, 9) = 3$**.
 
 ### Step 3: Evaluate the inequality at $x = (5, 6, 7)$
 With cyclic indexing, the pairs $(x_i, x_{i+1})$ are $(5, 6)$, $(6, 7)$, and $(7, 5)$:
 
 - **Sum $S(x)$:**
+
   $$5 + 6 + 7 = 18.$$
+
 - **Cyclic sum $A_{2,9}(x)$:**
   - $5^2 \cdot 6^9 = 25 \cdot 10{,}077{,}696 = 251{,}942{,}400$
   - $6^2 \cdot 7^9 = 36 \cdot 40{,}353{,}607 = 1{,}452{,}729{,}852$
   - $7^2 \cdot 5^9 = 49 \cdot 1{,}953{,}125 = 95{,}703{,}125$
   - Total: $A_{2,9}(x) = 1{,}800{,}375{,}377$.
 - **Left-hand side $S(x) A_{2,9}(x)$:**
+
   $$18 \times 1{,}800{,}375{,}377 = \mathbf{32{,}406{,}756{,}786}.$$
+
 - **Power sum $P_{2,9}(x)$:**
   - $5^6 = 15{,}625$
   - $6^6 = 46{,}656$
   - $7^6 = 117{,}649$
   - Total: $P_{2,9}(x) = 179{,}930$.
 - **Right-hand side $P_{2,9}(x)^2$:**
+
   $$179{,}930^2 = \mathbf{32{,}374{,}804{,}900}.$$
 
 Compare the two sides:
+
 $$\text{LHS} - \text{RHS} = 32{,}406{,}756{,}786 - 32{,}374{,}804{,}900 = \mathbf{+31{,}951{,}886 > 0}.$$
 
 The inequality **fails** at $n = 3$! (Ratio $\text{LHS}/\text{RHS} \approx 1.00098694$.)
@@ -64,8 +70,8 @@ See `../paper/figures/f_along_line.svg` for a plot of this curve!
 
 ## How the Counterexample Was Discovered
 
-1. We noticed that Javaheri’s proof of $N(a, b) \le N^*(a, b)$ uses only a *second-order* (local) test at $(1, \dots, 1)$, and that all pairs tested in Section 8 had relatively small $b/a \le 3$.
-2. We wrote a short Python script to sample random log-normal vectors at $n = N^*(a, b)$ across 228 pairs $(a, b)$ with larger asymmetry $b/a$.
+1. We noticed that Javaheri’s proof of $N(a, b) \le N^{\ast}(a, b)$ uses only a *second-order* (local) test at $(1, \dots, 1)$, and that all pairs tested in Section 8 had relatively small $b/a \le 3$.
+2. We wrote a short Python script to sample random log-normal vectors at $n = N^{\ast}(a, b)$ across 228 pairs $(a, b)$ with larger asymmetry $b/a$.
 3. Within 2 seconds, it flagged three decimal violations (`(0.2, 2.5)`, `(0.3, 3.0)`, `(0.8, 5.0)` at `n = 3`).
 4. Restricting to integer exponents $a, b \in \mathbb{N}$ with $a + b$ odd (so $c \in \mathbb{N}$ is an integer too!) immediately turned up `(1, 6)`, `(2, 9)`, and `(1, 4)`, and a brute-force scan over small positive integers found the clean triples `(2, 3, 4)`, `(5, 6, 7)`, and `(7, 7, 9, 10)`.
 
@@ -75,8 +81,8 @@ See `../paper/figures/f_along_line.svg` for a plot of this curve!
 
 | $(a, b)$ | $c$ | $n$ | $x$ | LHS | RHS | LHS $-$ RHS | Threshold | Status |
 |---|---|---|---|---:|---:|---:|---|---|
-| **$(2, 9)$** | $6$ | $3$ | $(5, 6, 7)$ | $32{,}406{,}756{,}786$ | $32{,}374{,}804{,}900$ | $+31{,}951{,}886$ | $100 < 108$ (strict) | $N = 2 < N^* = 3$ |
-| $(1, 6)$ | $4$ | $3$ | $(2, 3, 4)$ | $126{,}018$ | $124{,}609$ | $+1{,}409$ | $36 = 36$ (boundary) | $N = 2 < N^* = 3$ |
-| $(1, 4)$ | $3$ | $4$ | $(7, 7, 9, 10)$ | $5{,}832{,}552$ | $5{,}832{,}225$ | $+327$ | $16 = 16$ (boundary) | $N \le 3 < N^* = 4$ |
+| **$(2, 9)$** | $6$ | $3$ | $(5, 6, 7)$ | $32{,}406{,}756{,}786$ | $32{,}374{,}804{,}900$ | $+31{,}951{,}886$ | $100 < 108$ (strict) | $N = 2 < N^{\ast} = 3$ |
+| $(1, 6)$ | $4$ | $3$ | $(2, 3, 4)$ | $126{,}018$ | $124{,}609$ | $+1{,}409$ | $36 = 36$ (boundary) | $N = 2 < N^{\ast} = 3$ |
+| $(1, 4)$ | $3$ | $4$ | $(7, 7, 9, 10)$ | $5{,}832{,}552$ | $5{,}832{,}225$ | $+327$ | $16 = 16$ (boundary) | $N \le 3 < N^{\ast} = 4$ |
 
 Notice that $(1, 6)$ has the smallest numbers to check by hand, while $(2, 9)$ is the strongest logically because it lies *strictly inside* the second-variation stability region.

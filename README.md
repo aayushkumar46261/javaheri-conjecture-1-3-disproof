@@ -5,10 +5,14 @@ This repository contains a complete, elementary, and formally verified **disproo
 ## Summary of the Result
 
 For $a, b \ge 0$ and $c = (a + b + 1)/2$, consider the cyclic inequality
+
 $$\sum_{i=1}^n x_i \sum_{i=1}^n x_i^a x_{i+1}^b \;\le\; \left(\sum_{i=1}^n x_i^c\right)^2 \qquad (x_1, \dots, x_n \ge 0,\; x_{n+1} = x_1).$$
-Let $N(a, b)$ be the largest $n \ge 1$ for which this holds for all nonnegative $n$-tuples, and let $N^*(a, b)$ be the second-variation upper bound
-$$N^*(a, b) = \max\left\{n \ge 1 : n = 1 \;\text{ or }\; (a + b - 1)^2 \le 8ab \sin^2\!\frac{\pi}{n}\right\}.$$
-Conjecture 1.3 asserts that $N(a, b) = N^*(a, b)$ for all $a, b \ge 0$ with $a + b \neq 1$.
+
+Let $N(a, b)$ be the largest $n \ge 1$ for which this holds for all nonnegative $n$-tuples, and let $N^{\ast}(a, b)$ be the second-variation upper bound
+
+$$N^{\ast}(a, b) = \max\left\{n \ge 1 : n = 1 \;\text{ or }\; (a + b - 1)^2 \le 8ab \sin^2\!\frac{\pi}{n}\right\}.$$
+
+Conjecture 1.3 asserts that $N(a, b) = N^{\ast}(a, b)$ for all $a, b \ge 0$ with $a + b \neq 1$.
 
 We construct three exact all-integer counterexamples:
 

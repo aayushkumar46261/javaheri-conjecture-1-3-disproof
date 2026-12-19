@@ -20,16 +20,16 @@
 | Inequality `(1.1)` | `\label{eq:main}` | Section 1 | $\sum_{i=1}^n x_i \sum_{i=1}^n x_i^a x_{i+1}^b \le (\sum_{i=1}^n x_i^c)^2$, $c = (a+b+1)/2$ |
 | Inequality `(1.2)` | `\label{eq:11}` | Section 1 | Special case $a = b = 1$ |
 | Theorem `1.1` | `\label{thm:N11}` | Section 1 | $N(1, 1) = 8$ |
-| Theorem `1.2` | `\label{thm:upper}` | Section 1 | Second-variation bound $N(a, b) \le N^*(a, b)$ and strict local maximality |
+| Theorem `1.2` | `\label{thm:upper}` | Section 1 | Second-variation bound $N(a, b) \le N^{\ast}(a, b)$ and strict local maximality |
 | Inequality `(1.3)` | `\label{eq:threshold}` | Section 1 | $(a + b - 1)^2 > 8ab \sin^2(\pi / n)$ |
-| **Conjecture `1.3`** | **`\label{conj:main}`** | **Section 1** | **$N(a, b) = N^*(a, b)$ for all $a, b \ge 0$ with $a + b \neq 1$** |
+| **Conjecture `1.3`** | **`\label{conj:main}`** | **Section 1** | **$N(a, b) = N^{\ast}(a, b)$ for all $a, b \ge 0$ with $a + b \neq 1$** |
 | Triangle region `(1.4)` | `\label{eq:triangle}` | Section 1 | $b \le a + 1,\; a \le b + 1,\; 1 \le a + b$ |
 | Theorem `1.4` | `\label{thm:rays}` | Section 1 | Monotonicity of $N$ along rays from $a + b = 1$ |
 | Theorem `1.5` | `\label{thm:arrangement}` | Section 1 | Rearrangement existence and volume bound |
 | Proposition `3.1` | `\label{prop:n4}` | Section 3 | Inequality `(1.1)` holds for $n = 4$ in the triangle region `(1.4)` |
 | Proposition `4.1` | `\label{prop:finite}` | Section 4 | Finiteness for $a + b \neq 1$ and descent $(k + 1) \implies k$ |
 | Corollary `4.2` | `\label{cor:examples}` | Section 4 | $N(1, 1) \le 8$, $N(0, b) = 1$ ($b \neq 1$), upper bound on $N(a, b)$ |
-| Lemma `4.3` | `\label{lem:sqrt-triangle}` | Section 4 | $N^*(a, b) \ge 4 \iff \sqrt{a}, \sqrt{b}, 1$ form a triangle |
+| Lemma `4.3` | `\label{lem:sqrt-triangle}` | Section 4 | $N^{\ast}(a, b) \ge 4 \iff \sqrt{a}, \sqrt{b}, 1$ form a triangle |
 | Quadratic form `(4.1)` | `\label{eq:quadform}` | Section 4 | Explicit second variation around $(1, \dots, 1)$ |
 | Numerical evidence | `\label{sec:conj}` | Section 8 | Table of 10 tested pairs plus 5 points at $n = 4$ |
 
