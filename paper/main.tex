@@ -1,0 +1,458 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+
+\title{Strict Counterexamples to a Conjecture of Javaheri on a Cyclic Arrangement Inequality}
+\author{Aayush Kumar}
+\date{December 18, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We disprove Conjecture~1.3 of Mohammad Javaheri's paper \emph{``A new arrangement inequality (revised and extended version)''} (arXiv:2610.33653v1, October 2026). For real exponents $a,b \ge 0$ with $c=(a+b+1)/2$, let $N(a,b)$ be the largest integer $n \ge 1$ such that the cyclic inequality
+\[
+\sum_{i=1}^n x_i \sum_{i=1}^n x_i^a x_{i+1}^b \;\le\; \left(\sum_{i=1}^n x_i^c\right)^2
+\]
+holds for all nonnegative real numbers $x_1,\dots,x_n$ (indices modulo $n$), and let $N^*(a,b)$ be the upper bound derived from the second variation at the constant vector. Conjecture~1.3 asserts that $N(a,b)=N^*(a,b)$ for all $a,b\ge 0$ with $a+b\neq 1$.
+
+We construct three explicit all-integer counterexamples. Our primary example, $(a,b)=(2,9)$ with $c=6$, lies strictly inside the region where $N^*(2,9)=3$, meaning that the second variation at $(1,1,1)$ is strictly negative definite and the constant vector is a strict local maximum (modulo scaling). Nevertheless, at $(x_1,x_2,x_3)=(5,6,7)$ the inequality fails ($32{,}406{,}756{,}786 > 32{,}374{,}804{,}900$). Combining an exact polynomial factorization for $n=2$ with the descent property yields $N(2,9)=2 < 3 = N^*(2,9)$. We also record boundary counterexamples at $(a,b)=(1,6)$, $n=3$ ($N(1,6)=2<3=N^*(1,6)$) and $(a,b)=(1,4)$, $n=4$ ($N(1,4)\le 3<4=N^*(1,4)$). All statements and proofs of the counterexamples, the descent lemma, and the exact values of $N$ and $N^*$ are formally verified in Lean~4 (v4.37.1) with Mathlib without \texttt{sorry}, \texttt{admit}, or nonstandard axioms.
+\end{abstract}
+
+\noindent\textbf{MSC (2020):} 26D15, 26D20, 68V20. \\
+\textbf{Keywords:} cyclic inequality, arrangement inequality, second variation, counterexample, Lean~4, formal verification.
+
+%=====================================================================
+\section{Introduction}\label{sec:intro}
+
+In 2006, Mohammad Javaheri introduced the cyclic inequality
+\begin{equation}\label{eq:main}
+\sum_{i=1}^n x_i \sum_{i=1}^n x_i^a x_{i+1}^b \;\le\; \left(\sum_{i=1}^n x_i^{c}\right)^2, \qquad c = \frac{a+b+1}{2},
+\end{equation}
+for nonnegative real numbers $x_1,\dots,x_n \ge 0$ (with cyclic indexing $x_{n+1}=x_1$) and exponents $a,b \ge 0$ \cite{javaheri2006}. When $a+b=1$, we have $c=1$, and \eqref{eq:main} reduces to the classical rearrangement inequality $\sum_{i=1}^n x_i^a x_{i+1}^b \le \sum_{i=1}^n x_i$ \cite{hlp1988}, which holds for every $n \ge 1$.
+
+When $a+b \neq 1$, however, \eqref{eq:main} holds only up to a finite threshold $N(a,b)$ on the tuple length $n$. In a revised and extended version of his paper posted on October~24, 2026 \cite{javaheri2026}, Javaheri completely settled the symmetric case $a=b=1$, proving that $N(1,1)=8$, and derived a general upper bound $N^*(a,b) \ge N(a,b)$ from the second variation of \eqref{eq:main} at the constant vector $(1,\dots,1)$. Based on extensive numerical experiments, he formulated Conjecture~1.3 of \cite{javaheri2026}, asserting that $N(a,b) = N^*(a,b)$ for all $a,b \ge 0$ with $a+b \neq 1$.
+
+The purpose of this note is to show that Conjecture~1.3 is false. Crucially, the failure is not merely a boundary degeneracy in which the second variation is semidefinite: for $(a,b)=(2,9)$ we have $N^*(2,9)=3$ with strict inequality in the second-variation condition, so the constant vector is a strict local maximum (modulo scaling) of the ratio of the two sides of \eqref{eq:main}. Yet positive higher-order terms overtake the negative quadratic term at moderate distance from $(1,1,1)$, producing a global violation at the consecutive integer triple $(5,6,7)$ and giving $N(2,9)=2 < 3 = N^*(2,9)$.
+
+We also document two boundary counterexamples, $(a,b)=(1,6)$ at $n=3$ and $(a,b)=(1,4)$ at $n=4$, which show that the discrepancy persists across different values of $n$. Every claim in our main theorem and the auxiliary examples is accompanied by a complete formal proof in Lean~4 \cite{demoura2021lean} using Mathlib \cite{mathlib2020}.
+
+\emph{Relation to previous work.} To the best of the author's knowledge based on literature searches through December~18, 2026 (Section~\ref{sec:discussion}), Conjecture~1.3 of \cite{javaheri2026} was unresolved when this note was prepared. Because \cite{javaheri2026} appeared less than two months prior to this writing, we do not claim exhaustive coverage of unindexed preprints or restricted databases.
+
+%=====================================================================
+\section{Mathematical Background and Definitions}\label{sec:bg}
+
+Throughout, let $a,b \in \R$ satisfy $a \ge 0$ and $b \ge 0$, and put $c = (a+b+1)/2$. We use the standard convention $0^0 = 1$ (consistent with Lean's real power function \texttt{Real.rpow}). For an integer $n \ge 1$ and $x = (x_1,\dots,x_n) \in [0,\infty)^n$, indices are interpreted modulo $n$ (so $x_{n+1} = x_1$). Define
+\[
+S(x) = \sum_{i=1}^n x_i, \qquad
+A_{a,b}(x) = \sum_{i=1}^n x_i^a x_{i+1}^b, \qquad
+P_{a,b}(x) = \sum_{i=1}^n x_i^c,
+\]
+and the difference functional
+\begin{equation}\label{eq:F}
+F_{a,b,n}(x) = S(x) A_{a,b}(x) - P_{a,b}(x)^2.
+\end{equation}
+Inequality \eqref{eq:main} holds for $x$ if and only if $F_{a,b,n}(x) \le 0$. Note that $F_{a,b,n}$ is homogeneous of degree $2c = 1 + a + b$: for every $\lambda > 0$,
+\[
+F_{a,b,n}(\lambda x) = \lambda^{1+a+b} F_{a,b,n}(x).
+\]
+Consequently, scaling a nonnegative vector by any positive constant preserves the sign of $F_{a,b,n}(x)$.
+
+\begin{definition}\label{def:N}
+For $a,b \ge 0$, let $\mathcal{V}(a,b) \subseteq \N$ be the set of all integers $n \ge 1$ such that $F_{a,b,n}(x) \le 0$ for every $x \in [0,\infty)^n$. We define
+\[
+N(a,b) = \sup \mathcal{V}(a,b) \in \N \cup \{\infty\}.
+\]
+\end{definition}
+
+For $n=1$, every $x_1 \ge 0$ satisfies $x_1 (x_1^a x_1^b) = x_1^{1+a+b} = (x_1^c)^2$, so $1 \in \mathcal{V}(a,b)$ always holds. By Proposition~4.1 of \cite{javaheri2026} (restated and proved below as Lemma~\ref{lem:descent}), if $n+1 \in \mathcal{V}(a,b)$ and $a+b > 0$, then $n \in \mathcal{V}(a,b)$; moreover, $N(a,b) < \infty$ whenever $a+b \neq 1$. Thus for $a+b \neq 1$, the set $\mathcal{V}(a,b)$ is an initial segment $\{1, 2, \dots, N(a,b)\}$, and $\sup \mathcal{V}(a,b) = \max \mathcal{V}(a,b)$.
+
+\begin{definition}\label{def:Nstar}
+For $a,b \ge 0$, let
+\[
+\mathcal{S}(a,b) = \left\{ n \in \N : n = 1 \;\text{ or }\; \left( n \ge 2 \text{ and } (a+b-1)^2 \le 8ab \sin^2\!\frac{\pi}{n} \right) \right\},
+\]
+and define $N^*(a,b) = \sup \mathcal{S}(a,b)$.
+\end{definition}
+
+Because $\theta \mapsto \sin\theta$ is strictly increasing on $[0,\pi/2]$, the sequence $n \mapsto \sin^2(\pi/n)$ is strictly decreasing for $n \ge 2$. Therefore, whenever $a+b \neq 1$, the set $\mathcal{S}(a,b)$ is finite and equals $\{1,2,\dots,N^*(a,b)\}$. (When $a=0$ or $b=0$ with $a+b \neq 1$, the right-hand side is $0 < (a+b-1)^2$, so $\mathcal{S}(a,b)=\{1\}$ and $N^*(a,b)=1$.)
+
+We will also use the two-variable weighted AM--GM inequality \cite{hlp1988}: for $u,v \ge 0$ and weights $\alpha,\beta \ge 0$ with $\alpha + \beta = 1$,
+\begin{equation}\label{eq:amgm}
+u^\alpha v^\beta \le \alpha u + \beta v.
+\end{equation}
+
+%=====================================================================
+\section{The Original Conjecture}\label{sec:conjecture}
+
+To place the conjecture in context, we recall Theorem~1.2 of \cite{javaheri2026}.
+
+\begin{theorem}[Javaheri \cite{javaheri2026}, Theorem~1.2]\label{thm:upper}
+Let $a,b \ge 0$ and $n \ge 2$. If
+\begin{equation}\label{eq:threshold}
+(a+b-1)^2 \;>\; 8ab \sin^2\!\frac{\pi}{n},
+\end{equation}
+then \eqref{eq:main} fails for some positive $x_1,\dots,x_n$. Consequently, $N(a,b) \le N^*(a,b)$. Conversely, if the reverse strict inequality holds in \eqref{eq:threshold}, then the constant vector $(1,\dots,1)$ is a strict local maximum, modulo scaling, of the ratio $S(x)A_{a,b}(x)/P_{a,b}(x)^2$.
+\end{theorem}
+
+The mechanism behind Theorem~\ref{thm:upper} is a second-order Taylor expansion $x_i = 1 + \varepsilon v_i$ around the constant vector. Writing $v = m\mathbf{1} + w$ with $\sum_{i=1}^n w_i = 0$, the first-order terms cancel because $1+a+b=2c$, the $m^2$-terms cancel by homogeneity, and the quadratic term equals
+\begin{equation}\label{eq:quadform}
+n \left[ \left(\frac{(a+b-1)^2}{4} - ab\right) \sum_{i=1}^n w_i^2 + ab \sum_{i=1}^n w_i w_{i+1} \right].
+\end{equation}
+The maximum of $\sum_i w_i w_{i+1} / \sum_i w_i^2$ over nonzero $w$ with $\sum_i w_i = 0$ is $\cos(2\pi/n) = 1 - 2\sin^2(\pi/n)$, attained by $w_i = \cos(2\pi i / n)$. Substituting gives the threshold \eqref{eq:threshold}.
+
+\begin{conjecture}[Javaheri \cite{javaheri2026}, Conjecture~1.3]\label{conj:main}
+For all real numbers $a,b \ge 0$ with $a+b \neq 1$,
+\[
+N(a,b) = N^*(a,b).
+\]
+\end{conjecture}
+
+In Section~8 of \cite{javaheri2026}, the author supported Conjecture~\ref{conj:main} by proving $N(1,1)=N^*(1,1)=8$, verifying the equality for all $(a,b)$ with $a=0$ or $b=0$ and for all $(a,b)$ in the triangle region
+\begin{equation}\label{eq:triangle}
+b \le a+1, \qquad a \le b+1, \qquad 1 \le a+b
+\end{equation}
+that satisfy $N^*(a,b)=4$, and numerically testing ten pairs $(a,b)$ (with $b/a \le 3$ and $a+b \le 5.5$) plus five additional pairs at $n=4$. Note that by Lemma~4.3 of \cite{javaheri2026}, $N^*(a,b) \ge 4$ holds if and only if $\sqrt{a}, \sqrt{b}, 1$ satisfy the triangle inequality, a region strictly larger than \eqref{eq:triangle}.
+
+%=====================================================================
+\section{Main Result}\label{sec:main}
+
+\begin{theorem}\label{thm:disproof}
+Conjecture~\ref{conj:main} is false. More precisely:
+\begin{enumerate}[label=(\roman*)]
+\item For $(a,b)=(2,9)$ (so $c=6$), we have $N^*(2,9)=3$ with strict inequality $(a+b-1)^2 = 100 < 108 = 8ab\sin^2(\pi/3)$, yet \eqref{eq:main} fails at $n=3$ for $x=(5,6,7)$. Moreover, \eqref{eq:main} holds for all nonnegative pairs at $n=2$, so
+\[
+N(2,9) = 2 < 3 = N^*(2,9).
+\]
+\item For $(a,b)=(1,6)$ (so $c=4$), we have $N^*(1,6)=3$ (boundary equality $36=36$), \eqref{eq:main} fails at $n=3$ for $x=(2,3,4)$, and \eqref{eq:main} holds for all nonnegative pairs at $n=2$, so
+\[
+N(1,6) = 2 < 3 = N^*(1,6).
+\]
+\item For $(a,b)=(1,4)$ (so $c=3$), we have $N^*(1,4)=4$ (boundary equality $16=16$) and \eqref{eq:main} fails at $n=4$ for $x=(7,7,9,10)$, so
+\[
+N(1,4) \le 3 < 4 = N^*(1,4).
+\]
+\end{enumerate}
+\end{theorem}
+
+Part~(i) is especially noteworthy because it disproves not only Conjecture~\ref{conj:main} as stated, but also any weakening that excludes boundary points where $(a+b-1)^2 = 8ab\sin^2(\pi/n)$.
+
+%=====================================================================
+\section{Construction and Intuition}\label{sec:construction}
+
+To test Conjecture~\ref{conj:main}, we searched the region outside the triangle region \eqref{eq:triangle} where the ratio $b/a$ is large while $a,b$ remain small enough to keep $N^*(a,b) \in \{3,4\}$. In this asymmetric regime, the second variation at $(1,\dots,1)$ can remain negative definite while cubic and higher-order terms in the Taylor expansion fail to be controlled globally.
+
+For computational convenience and exact verification, we restricted attention to integer exponents $a,b \in \N$ with $a+b$ odd, so that $c = (a+b+1)/2$ is also a positive integer. Evaluating $F_{a,b,n}(x)$ on random log-normal vectors quickly surfaced violations for $(a,b)=(2,9)$ and $(1,6)$ at $n=3$, and for $(1,4)$ at $n=4$. Searching over small positive integer tuples yielded the minimal-entry counterexamples $(5,6,7)$, $(2,3,4)$, and $(7,7,9,10)$.
+
+The geometric picture for $(a,b)=(2,9)$ is illustrated in Figure~\ref{fig:line} along the one-parameter slice $x(t) = (1, 1+t, 1+2t)$, whose exact polynomial expansion around $t=0$ is
+\begin{equation}\label{eq:taylor}
+F_{2,9,3}(1, 1+t, 1+2t) = -12t^2 + 69t^3 + 441t^4 + 108t^5 - 4962t^6 + \cdots.
+\end{equation}
+Here $v = (0,1,2)$ decomposes as $v = 1\cdot\mathbf{1} + w$ with $w = (-1,0,1)$ and $\sum w_i^2 = 2$. Formula \eqref{eq:quadform} predicts the quadratic coefficient
+\[
+3\left[\frac{10^2}{4} - 18 \cdot \frac{3}{2}\right] \cdot 2 = 3(25 - 27)\cdot 2 = -12,
+\]
+matching \eqref{eq:taylor}. The function dips below $0$ on both sides of $t=0$ (for example, $F_{2,9,3}(x(0.1)) \approx -0.013094$), but the positive cubic and quartic terms $+69t^3 + 441t^4$ push $F_{2,9,3}(x(t))$ above zero on an interval approximately $(0.11029, 0.21582)$. At $t = 1/5$, we obtain $F_{2,9,3}(1, 6/5, 7/5) = 31{,}951{,}886 / 244{,}140{,}625 \approx +0.130875$; clearing denominators by homogeneity (multiplying by $5$) produces the integer counterexample $x=(5,6,7)$ with $F_{2,9,3}(5,6,7) = 31{,}951{,}886$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[xscale=22, yscale=9.5]
+  % Light grid
+  \foreach \x in {-0.15,-0.10,-0.05,0,0.05,0.10,0.15,0.20,0.25}
+    \draw[gray!25, very thin] (\x,-0.32) -- (\x,0.20);
+  \foreach \y in {-0.3,-0.2,-0.1,0,0.1,0.2}
+    \draw[gray!25, very thin] (-0.15,\y) -- (0.25,\y);
+  % Axes
+  \draw[->, thick] (-0.15,0) -- (0.265,0) node[right] {\small $t$};
+  \draw[->, thick] (0,-0.32) -- (0,0.22) node[above] {\small $F_{2,9,3}(1,1+t,1+2t)$};
+  % Shaded positive region
+  \fill[red!18]
+    (0.1103,0) -- (0.12,0.0171) -- (0.14,0.0655) -- (0.16,0.1223) --
+    (0.18,0.1613) -- (0.1842,0.1630) -- (0.20,0.1309) -- (0.2158,0) -- cycle;
+  % Curve sampled from exact F_{2,9,3}(1,1+t,1+2t)
+  \draw[blue!70!black, line width=1.2pt, smooth] plot coordinates {
+    (-0.15,-0.3200) (-0.14,-0.2830) (-0.12,-0.2127) (-0.10,-0.1494)
+    (-0.08,-0.0954) (-0.06,-0.0527) (-0.04,-0.0225) (-0.02,-0.0053)
+    (0.00,0.0000)   (0.02,-0.0042)  (0.04,-0.0137)  (0.06,-0.0228)
+    (0.08,-0.0248)  (0.10,-0.0131)  (0.1103,0.0000) (0.12,0.0171)
+    (0.14,0.0655)   (0.16,0.1223)   (0.18,0.1613)   (0.1842,0.1630)
+    (0.20,0.1309)   (0.2158,0.0003) (0.22,-0.0590)  (0.23,-0.2564)
+  };
+  % Ticks
+  \foreach \x in {-0.10,-0.05,0.05,0.10,0.15,0.20,0.25}
+    \draw (\x,0.008) -- (\x,-0.008) node[below=2pt, font=\scriptsize] {$\x$};
+  \foreach \y in {-0.3,-0.2,-0.1,0.1,0.2}
+    \draw (0.004,\y) -- (-0.004,\y) node[left=2pt, font=\scriptsize] {$\y$};
+  % Highlighted points
+  \fill[blue!70!black] (0,0) circle[x radius=0.0028, y radius=0.0065];
+  \node[above left, font=\scriptsize, blue!70!black] at (0,0.015) {strict local max ($t=0$)};
+  \fill[green!45!black] (0.10,-0.0131) circle[x radius=0.0026, y radius=0.006];
+  \node[below, font=\scriptsize, green!45!black] at (0.07,-0.04) {$t=0.10$: $F\approx -0.013$};
+  \fill[red!75!black] (0.20,0.1309) circle[x radius=0.0032, y radius=0.0074];
+  \node[right, font=\scriptsize, red!75!black] at (0.203,0.15) {$t=\frac15 \Rightarrow (5,6,7)$};
+  \node[font=\scriptsize, red!70!black] at (0.165,0.04) {$F>0$};
+\end{tikzpicture}
+\caption{Exact values of $F_{2,9,3}(1,1+t,1+2t)$ for $(a,b)=(2,9)$ and $c=6$. Despite a strict local maximum at $t=0$ ($F''(0)/2 = -12 < 0$), higher-order terms push $F$ strictly above zero for $t \in (0.1103, 0.2158)$, yielding the counterexample $(5,6,7)$ at $t = 1/5$.}
+\label{fig:line}
+\end{figure}
+
+Figure~\ref{fig:region} places all three counterexamples in the $(a,b)$-plane relative to the triangle region \eqref{eq:triangle}, the curves $N^*(a,b) \ge 4$ and $N^*(a,b) \ge 3$, and the points tested in Section~8 of \cite{javaheri2026}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[xscale=1.65, yscale=0.52]
+  % Grid
+  \foreach \a in {0,1,2,3,4}
+    \draw[gray!25, very thin] (\a,0) -- (\a,12);
+  \foreach \b in {0,2,4,6,8,10,12}
+    \draw[gray!25, very thin] (0,\b) -- (4,\b);
+  % Clip to [0,4]x[0,12]
+  \begin{scope}
+    \clip (0,0) rectangle (4,12);
+    % Exact N* >= 3 region: (a+b-1)^2 <= 6ab
+    \fill[blue!7]
+      plot[domain=0:2.25, samples=80] (\x, {2*\x + 1 + sqrt(3*\x*\x + 6*\x)})
+      -- (4,12) -- (4,0.40)
+      -- plot[domain=4:0, samples=80] (\x, {max(0, 2*\x + 1 - sqrt(3*\x*\x + 6*\x))}) -- cycle;
+    % Exact N* >= 4 region: (a+b-1)^2 <= 4ab
+    \fill[blue!13]
+      plot[domain=0:4, samples=80] (\x, {(sqrt(\x)+1)*(sqrt(\x)+1)})
+      -- (4,12) -- (4,1)
+      -- plot[domain=4:0, samples=80] (\x, {max(0, (sqrt(\x)-1)*(sqrt(\x)-1))}) -- cycle;
+    % Triangle region (1.4): b <= a+1, a <= b+1, a+b >= 1
+    \fill[green!20] (0,1) -- (1,0) -- (4,3) -- (4,5) -- cycle;
+    \draw[green!50!black, thick] (0,1) -- (1,0) -- (4,3);
+    \draw[green!50!black, thick] (0,1) -- (4,5);
+    % Redraw exact N* >= 3 upper curve: b = 2a + 1 + sqrt(3a^2 + 6a)
+    \draw[blue!70!black, thick, dashed, domain=0:2.25, samples=80]
+      plot (\x, {2*\x + 1 + sqrt(3*\x*\x + 6*\x)});
+    % Redraw exact N* >= 4 upper curve: b = (sqrt(a)+1)^2
+    \draw[blue!70!black, thick, domain=0:4, samples=80]
+      plot (\x, {(sqrt(\x)+1)*(sqrt(\x)+1)});
+    % Also draw exact lower boundary curves for N* >= 3 and N* >= 4
+    \draw[blue!70!black, thick, dashed, domain=0:4, samples=80]
+      plot (\x, {max(0, 2*\x + 1 - sqrt(3*\x*\x + 6*\x))});
+    \draw[blue!70!black, thick, domain=0:4, samples=80]
+      plot (\x, {(sqrt(\x)-1)*(sqrt(\x)-1)});
+    % Points tested in Javaheri §8
+    \foreach \pa/\pb in {1/1, 1.5/1.5, 2/2, 3/3, 1/2, 0.5/1.5, 2/2.5, 2.5/3, 0.3/1.2, 1.2/0.6, 0.2/1.5, 0.1/1.3, 1/2.6, 3/6, 0.05/0.8}
+      \fill[black!65] (\pa,\pb) circle[x radius=0.04, y radius=0.12];
+    % Our three counterexamples
+    \fill[red!80!black] (2,9) circle[x radius=0.065, y radius=0.20];
+    \node[above right, font=\scriptsize\bfseries, red!70!black] at (2.05,9.0) {$(2,9)$ strict};
+    \fill[red!80!black] (1,6) circle[x radius=0.065, y radius=0.20];
+    \node[right, font=\scriptsize\bfseries, red!70!black] at (1.07,6.05) {$(1,6)$};
+    \fill[red!80!black] (1,4) circle[x radius=0.065, y radius=0.20];
+    \node[right, font=\scriptsize\bfseries, red!70!black] at (1.07,4.0) {$(1,4)$};
+    \node[font=\scriptsize, green!40!black] at (3.0,2.7) {triangle region \eqref{eq:triangle}};
+  \end{scope}
+  % Frame and ticks
+  \draw (0,0) rectangle (4,12);
+  \foreach \a in {0,1,2,3,4}
+    \node[below=2pt, font=\scriptsize] at (\a,0) {$\a$};
+  \foreach \b in {0,2,4,6,8,10,12}
+    \node[left=2pt, font=\scriptsize] at (0,\b) {$\b$};
+  \node[below=14pt, font=\small] at (2,0) {$a$};
+  \node[left=18pt, font=\small] at (0,6) {$b$};
+  % Legend labels on upper curves
+  \node[font=\scriptsize, blue!70!black] at (3.25,8.2) {$b=(\sqrt{a}+1)^2$};
+  \node[font=\scriptsize, blue!70!black] at (1.15,10.8) {$(a+b-1)^2=6ab$};
+\end{tikzpicture}
+\caption{The parameter plane $(a,b) \in [0,4]\times[0,12]$ showing the triangle region \eqref{eq:triangle} (green), the upper boundary $b=(\sqrt{a}+1)^2$ of $\{N^*(a,b)\ge 4\}$ (solid blue), the upper boundary $b=2a+1+\sqrt{3a^2+6a}$ of $\{N^*(a,b)\ge 3\}$ (dashed blue), the fifteen points explicitly cited in Section~8 of \cite{javaheri2026} (gray), and our three counterexamples (red).}
+\label{fig:region}
+\end{figure}
+
+%=====================================================================
+\section{Mathematical Proof}\label{sec:proof}
+
+We first record the trigonometric bounds and the descent lemma needed to determine exact values of $N(a,b)$ and $N^*(a,b)$.
+
+\begin{lemma}\label{lem:sinbounds}
+For every integer $n \ge 4$, we have $\sin^2(\pi/n) \le 1/2$. For every integer $n \ge 5$, the inequality is strict: $\sin^2(\pi/n) < 1/2$.
+\end{lemma}
+
+\begin{proof}
+If $n \ge 4$, then $0 \le \pi/n \le \pi/4 \le \pi/2$. Since $\sin$ is nonnegative and strictly increasing on $[0,\pi/2]$, we get $0 \le \sin(\pi/n) \le \sin(\pi/4) = \sqrt{2}/2$, and squaring gives $\sin^2(\pi/n) \le 1/2$. When $n \ge 5$, we have $\pi/n < \pi/4$, so $\sin(\pi/n) < \sqrt{2}/2$ and hence $\sin^2(\pi/n) < 1/2$.
+\end{proof}
+
+\begin{lemma}[Descent; cf.\ \cite{javaheri2026}, Proposition~4.1]\label{lem:descent}
+Let $a,b \ge 0$ with $a+b > 0$, and let $k \ge 1$. If \eqref{eq:main} holds for all nonnegative $(k+1)$-tuples, then it holds for all nonnegative $k$-tuples. Consequently, if \eqref{eq:main} fails for some $m \ge 1$, then it fails for all $n \ge m$.
+\end{lemma}
+
+\begin{proof}
+Let $y = (y_1,\dots,y_k) \in [0,\infty)^k$ and set $P = \sum_{i=1}^k y_i^c$. If $P = 0$, then since $c = (a+b+1)/2 > 0$ we have $y_i = 0$ for all $i$, so \eqref{eq:main} reduces to $0 \le 0$.
+
+Assume $P > 0$, and set $t = P^{1/c} > 0$ and $z_i = y_i / t \ge 0$. Then $t^c = P$ and $\sum_{i=1}^k z_i^c = 1$. Put $S = \sum_{i=1}^k z_i$ and $A = \sum_{i=1}^k z_i^a z_{i+1}^b$ (indices modulo $k$). For each $m \in \{1,\dots,k\}$, define a $(k+1)$-tuple $\tilde{z}^{(m)}$ by inserting a duplicate copy of $z_m$ immediately after position $m$:
+\[
+\tilde{z}^{(m)} = (z_1, \dots, z_m, z_m, z_{m+1}, \dots, z_k).
+\]
+Its linear sum is $S + z_m$, its $c$-power sum is $1 + z_m^c$, and its cyclic $(a,b)$-sum is $A + z_m^a z_m^b = A + z_m^{a+b}$ (since the consecutive pair $(z_m, z_{m+1})$ is preserved and the single new pair $(z_m, z_m)$ is inserted; note $z_m^a z_m^b = z_m^{a+b}$ also holds at $z_m = 0$ because $a+b>0$). Applying \eqref{eq:main} to $\tilde{z}^{(m)}$ gives
+\[
+(S + z_m)(A + z_m^{a+b}) \le (1 + z_m^c)^2,
+\]
+that is,
+\[
+SA + S z_m^{a+b} + A z_m + z_m^{1+a+b} \le 1 + 2 z_m^c + z_m^{2c}.
+\]
+Because $2c = 1+a+b$, the terms $z_m^{1+a+b}$ and $z_m^{2c}$ cancel (including at $z_m=0$, where both equal $0$). Summing the remaining inequality over $m=1,\dots,k$ and using $\sum_{m=1}^k z_m^c = 1$ yields
+\[
+kSA + S \sum_{m=1}^k z_m^{a+b} + AS \le k + 2.
+\]
+By weighted AM--GM \eqref{eq:amgm} with weights $\alpha = a/(a+b)$ and $\beta = b/(a+b)$,
+\[
+z_i^a z_{i+1}^b = \bigl(z_i^{a+b}\bigr)^{\frac{a}{a+b}} \bigl(z_{i+1}^{a+b}\bigr)^{\frac{b}{a+b}}
+\le \frac{a}{a+b} z_i^{a+b} + \frac{b}{a+b} z_{i+1}^{a+b}.
+\]
+Summing cyclically over $i=1,\dots,k$ gives $A \le \sum_{i=1}^k z_i^{a+b}$. Since $S \ge 0$, we obtain $(k+2)SA \le k+2$, hence $SA \le 1$. Finally, by homogeneity,
+\[
+S(y) A_{a,b}(y) = (tS)\bigl(t^{a+b} A\bigr) = t^{2c} SA = P^2 SA \le P^2.
+\]
+The second statement follows immediately by induction on $n - m$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:disproof}]
+We check each part directly.
+
+\medskip
+\noindent\textbf{Part (i): $(a,b)=(2,9)$, $c=6$.}
+Here $a,b \ge 0$, $a+b = 11 \neq 1$, $(a+b-1)^2 = 100$, and $8ab = 144$.
+\begin{itemize}
+\item \emph{Computation of $N^*(2,9)$.} For $n=3$, $\sin(\pi/3) = \sqrt{3}/2$, so
+\[
+8ab \sin^2\!\frac{\pi}{3} = 144 \cdot \frac{3}{4} = 108 > 100 = (a+b-1)^2.
+\]
+Thus $3 \in \mathcal{S}(2,9)$. For every $n \ge 4$, Lemma~\ref{lem:sinbounds} gives
+\[
+8ab \sin^2\!\frac{\pi}{n} \le 144 \cdot \frac{1}{2} = 72 < 100 = (a+b-1)^2,
+\]
+so $n \notin \mathcal{S}(2,9)$. Therefore $\max \mathcal{S}(2,9) = 3$ and $N^*(2,9) = 3$.
+
+\item \emph{Failure at $n=3$.} Take $x = (5,6,7) \in [0,\infty)^3$. Then
+\begin{align*}
+S(x) &= 5 + 6 + 7 = 18, \\
+A_{2,9}(x) &= 5^2 \cdot 6^9 + 6^2 \cdot 7^9 + 7^2 \cdot 5^9 \\
+           &= 251{,}942{,}400 + 1{,}452{,}729{,}852 + 95{,}703{,}125 = 1{,}800{,}375{,}377, \\
+S(x) A_{2,9}(x) &= 18 \cdot 1{,}800{,}375{,}377 = 32{,}406{,}756{,}786,
+\end{align*}
+while
+\begin{align*}
+P_{2,9}(x) &= 5^6 + 6^6 + 7^6 = 15{,}625 + 46{,}656 + 117{,}649 = 179{,}930, \\
+P_{2,9}(x)^2 &= 179{,}930^2 = 32{,}374{,}804{,}900.
+\end{align*}
+Since $32{,}406{,}756{,}786 - 32{,}374{,}804{,}900 = 31{,}951{,}886 > 0$, we have $3 \notin \mathcal{V}(2,9)$. By Lemma~\ref{lem:descent}, $n \notin \mathcal{V}(2,9)$ for all $n \ge 3$.
+
+\item \emph{Validity at $n=2$.} For any $u,v \ge 0$, direct expansion verifies the polynomial identity
+\begin{multline*}
+(u^6+v^6)^2 - (u+v)(u^2v^9 + v^2u^9) \\
+= (u-v)^2 \Bigl( u^{10} + 2u^9v + 2u^8v^2 + u^3v^3(u^2-v^2)^2 + u^5v^5 + 2u^2v^8 + 2uv^9 + v^{10} \Bigr).
+\end{multline*}
+Every term inside the parentheses is nonnegative for $u,v \ge 0$, and $(u-v)^2 \ge 0$. Hence $2 \in \mathcal{V}(2,9)$. Combining this with $n \notin \mathcal{V}(2,9)$ for all $n \ge 3$ gives $\max \mathcal{V}(2,9) = 2$, so $N(2,9) = 2 < 3 = N^*(2,9)$.
+\end{itemize}
+
+\medskip
+\noindent\textbf{Part (ii): $(a,b)=(1,6)$, $c=4$.}
+Here $(a+b-1)^2 = 36$ and $8ab = 48$. For $n=3$, $48\sin^2(\pi/3) = 48\cdot(3/4) = 36 \ge 36$; for $n \ge 4$, Lemma~\ref{lem:sinbounds} gives $48\sin^2(\pi/n) \le 24 < 36$. Thus $N^*(1,6) = 3$.
+
+At $n=3$ and $x=(2,3,4)$,
+\begin{align*}
+S(x) &= 2 + 3 + 4 = 9, \\
+A_{1,6}(x) &= 2\cdot 3^6 + 3\cdot 4^6 + 4\cdot 2^6 = 1{,}458 + 12{,}288 + 256 = 14{,}002, \\
+S(x) A_{1,6}(x) &= 9 \cdot 14{,}002 = 126{,}018, \\
+P_{1,6}(x) &= 2^4 + 3^4 + 4^4 = 16 + 81 + 256 = 353, \\
+P_{1,6}(x)^2 &= 353^2 = 124{,}609.
+\end{align*}
+Since $126{,}018 - 124{,}609 = 1{,}409 > 0$, Lemma~\ref{lem:descent} gives $n \notin \mathcal{V}(1,6)$ for all $n \ge 3$. For $n=2$ and any $u,v \ge 0$,
+\[
+(u^4+v^4)^2 - (u+v)(uv^6 + vu^6)
+= (u-v)^2 \Bigl( u^6 + uv(u^2-v^2)^2 + u^3v^3 + v^6 \Bigr) \ge 0,
+\]
+so $2 \in \mathcal{V}(1,6)$ and $N(1,6) = 2 < 3 = N^*(1,6)$.
+
+\medskip
+\noindent\textbf{Part (iii): $(a,b)=(1,4)$, $c=3$.}
+Here $(a+b-1)^2 = 16$ and $8ab = 32$. For $n=4$, $32\sin^2(\pi/4) = 32\cdot(1/2) = 16 \ge 16$; for $n \ge 5$, the strict bound in Lemma~\ref{lem:sinbounds} gives $32\sin^2(\pi/n) < 16$. Thus $N^*(1,4) = 4$.
+
+At $n=4$ and $x=(7,7,9,10)$,
+\begin{align*}
+S(x) &= 7 + 7 + 9 + 10 = 33, \\
+A_{1,4}(x) &= 7\cdot 7^4 + 7\cdot 9^4 + 9\cdot 10^4 + 10\cdot 7^4 = 16{,}807 + 45{,}927 + 90{,}000 + 24{,}010 = 176{,}744, \\
+S(x) A_{1,4}(x) &= 33 \cdot 176{,}744 = 5{,}832{,}552, \\
+P_{1,4}(x) &= 7^3 + 7^3 + 9^3 + 10^3 = 343 + 343 + 729 + 1{,}000 = 2{,}415, \\
+P_{1,4}(x)^2 &= 2{,}415^2 = 5{,}832{,}225.
+\end{align*}
+Since $5{,}832{,}552 - 5{,}832{,}225 = 327 > 0$, Lemma~\ref{lem:descent} gives $n \notin \mathcal{V}(1,4)$ for all $n \ge 4$. Because $1 \in \mathcal{V}(1,4)$ and every element of $\mathcal{V}(1,4)$ is at most $3$, we have $N(1,4) \le 3 < 4 = N^*(1,4)$.
+\end{proof}
+
+%=====================================================================
+\section{Formal Verification in Lean 4}\label{sec:lean}
+
+The definitions of Section~\ref{sec:bg}, Conjecture~\ref{conj:main}, Lemmas~\ref{lem:sinbounds} and \ref{lem:descent}, and all three parts of Theorem~\ref{thm:disproof} have been formally verified in Lean~4 \cite{demoura2021lean} (version \texttt{4.37.1}, Lake \texttt{5.0.0-src+6be762c}) using Mathlib \cite{mathlib2020} (revision \texttt{58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf}, tag \texttt{v4.37.1}).
+
+The formalization comprises two library modules under \texttt{lean/}:
+\begin{itemize}
+\item \texttt{Conjecture.lean} defines \texttt{CyclicIneqHolds}, \texttt{ValidLengths}, \texttt{NVal}, \texttt{StarSet}, \texttt{NStar}, and
+\begin{quote}
+\texttt{def ConjectureMain : Prop :=} \\
+\hspace*{1em}$\forall\; a\; b : \mathbb{R},\; 0 \le a \to 0 \le b \to a + b \neq 1 \to \texttt{NVal}\; a\; b = \texttt{NStar}\; a\; b$
+\end{quote}
+\item \texttt{Counterexample.lean} proves the trigonometric bounds \\
+\texttt{sin\_sq\_pi\_div\_le\_half} and \texttt{sin\_sq\_pi\_div\_lt\_half}, \\
+the base case \texttt{cyclicIneqHolds\_one}, \\
+the descent lemmas \texttt{descent} and \texttt{not\_cyclicIneqHolds\_of\_le}, \\
+and the main results:
+\begin{itemize}[leftmargin=1.5em]
+\item \texttt{NVal\_2\_9 : NVal 2 9 = 2} and \texttt{NStar\_2\_9 : NStar 2 9 = 3} (via \texttt{IsGreatest}),
+\item \texttt{disproof\_conjecture\_main :} $\neg$ \texttt{ConjectureMain},
+\item \texttt{NVal\_lt\_NStar\_1\_6 : NVal 1 6 < NStar 1 6},
+\item \texttt{NVal\_lt\_NStar\_1\_4 : NVal 1 4 < NStar 1 4}.
+\end{itemize}
+\end{itemize}
+
+\emph{Scope and axiom audit.} Note that the Lean formalization does \emph{not} re-prove Theorem~1.2 of \cite{javaheri2026} (the general second-variation bound $N(a,b)\le N^*(a,b)$) or the general finiteness theorem of Proposition~4.1 for arbitrary $(a,b)$ with $a+b\neq 1$; those are not needed to refute Conjecture~\ref{conj:main}. Instead, for the specific parameters $(2,9)$ and $(1,6)$ we prove \texttt{IsGreatest} directly for both $\mathcal{V}(a,b)$ and $\mathcal{S}(a,b)$ (and for $(1,4)$ we prove \texttt{IsGreatest (StarSet 1 4) 4} and \texttt{NVal 1 4} $\le 3$), eliminating any dependence on the default value of \texttt{sSup} on unbounded sets.
+
+The build (\texttt{lake build}) succeeds with exit code $0$ and zero occurrences of \texttt{sorry}, \texttt{admit}, or user-declared \texttt{axiom}. Running \texttt{\#print axioms} confirms that all five main theorems listed above depend exclusively on Lean's three standard axioms: \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+%=====================================================================
+\section{Discussion and Implications}\label{sec:discussion}
+
+Our counterexamples expose a conceptual limitation of local-stability heuristics for non-convex homogeneous inequalities. In \cite{javaheri2026}, the bound $N^*(a,b)$ measures only the sign of the quadratic form \eqref{eq:quadform} at the constant vector. Because $a \neq b$ breaks the reversal symmetry $x_i \mapsto x_{n+1-i}$, the third variation is nonzero, and large asymmetric perturbations can push $F_{a,b,n}$ above zero even when the Hessian at $(1,\dots,1)$ is strictly negative definite (as for $(a,b)=(2,9)$).
+
+Notably, all three counterexamples lie strictly \emph{outside} the triangle region \eqref{eq:triangle} ($b \le a+1$, $a \le b+1$, $1 \le a+b$). This raises a refined open question: does $N(a,b) = N^*(a,b)$ hold when restricted to the triangle region \eqref{eq:triangle}, or to symmetric exponents $a=b$? Our preliminary numerical checks inside \eqref{eq:triangle} and for $a=b$ did not uncover any counterexamples, though numerical agreement alone provides no proof.
+
+%=====================================================================
+\section{Limitations}\label{sec:limitations}
+
+\begin{enumerate}
+\item \emph{Literature coverage.} Open-status checks were conducted through December~18, 2026 via arXiv API queries and web search. MathSciNet and zbMATH Open were not directly queried, and very recent private or unindexed work may exist.
+\item \emph{Status of the source paper.} The conjecture appears in the revised arXiv preprint \cite{javaheri2026} (October~24, 2026), which extends the peer-reviewed 2006 article \cite{javaheri2006}. Conjecture~1.3 itself originates in the 2026 revision and had not yet undergone independent journal refereeing as of December~2026.
+\item \emph{Scope of the disproof.} We do not determine the exact value of $N(1,4)$ (only $N(1,4) \le 3 < 4 = N^*(1,4)$), nor do we characterize the exact subset of $[0,\infty)^2$ on which $N(a,b) = N^*(a,b)$ holds.
+\item \emph{Scope of formalization.} Lean~4 verifies the disproof of \texttt{ConjectureMain} together with the exact values of $N$ and $N^*$ for $(2,9)$ and $(1,6)$ and the inequality for $(1,4)$, but does not formalize Theorems~1.1, 1.2, 1.4, or 1.5 of \cite{javaheri2026}.
+\end{enumerate}
+
+%=====================================================================
+\section{Conclusion}\label{sec:conclusion}
+
+Conjecture~1.3 of Javaheri \cite{javaheri2026} is false. For $(a,b)=(2,9)$, $(1,6)$, and $(1,4)$, the global threshold $N(a,b)$ is strictly smaller than the local second-variation threshold $N^*(a,b)$. The case $(a,b)=(2,9)$ with $x=(5,6,7)$ demonstrates that this failure occurs even when the constant vector is a strict local maximum modulo scaling. All core claims are completely proved by elementary means and machine-checked in Lean~4 with Mathlib.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
