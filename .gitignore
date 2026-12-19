@@ -1,0 +1,35 @@
+# Lean / Lake build artifacts
+lean/.lake/
+.lake/
+*.olean
+*.ilean
+*.trace
+*.log
+
+# LaTeX auxiliary files (keep main.tex, references.bib, and main.pdf)
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.out
+paper/*.synctex.gz
+paper/*.toc
+paper/*.lof
+paper/*.lot
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Downloaded toolchains / temp files
+_tools/
+*.tmp
+*.bak
+
+# Editor / OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

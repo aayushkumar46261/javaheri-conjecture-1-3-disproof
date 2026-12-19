@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+title: "Strict Counterexamples to a Conjecture of Javaheri on a Cyclic Arrangement Inequality"
+message: "If you use this paper or Lean 4 formalization, please cite it as below."
+type: software
+authors:
+  - given-names: Aayush
+    family-names: Kumar
+date-released: 2026-12-18
+license: MIT
+keywords:
+  - cyclic inequality
+  - arrangement inequality
+  - counterexample
+  - real analysis
+  - Lean 4
+  - Mathlib
+references:
+  - type: article
+    authors:
+      - given-names: Mohammad
+        family-names: Javaheri
+    title: "A new arrangement inequality (revised and extended version)"
+    year: 2026
+    identifiers:
+      - type: other
+        value: "arXiv:2610.33653v1"
+    url: "https://arxiv.org/abs/2610.33653v1"
