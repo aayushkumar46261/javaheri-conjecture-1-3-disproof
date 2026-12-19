@@ -1,6 +1,6 @@
 name = "javaheri-arrangement-disproof"
 version = "0.1.0"
-defaultTargets = ["Conjecture", "Counterexample"]
+defaultTargets = ["Conjecture", "Counterexample", "SymmetricCounterexample"]
 
 [[require]]
 name = "mathlib"
@@ -12,3 +12,6 @@ name = "Conjecture"
 
 [[lean_lib]]
 name = "Counterexample"
+
+[[lean_lib]]
+name = "SymmetricCounterexample"

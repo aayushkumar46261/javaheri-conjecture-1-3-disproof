@@ -37,8 +37,13 @@ We queried the arXiv API (`export.arxiv.org`) and web search for papers in `math
 - Exact polynomial division verified `n = 2` holds universally for `(2, 9)` and `(1, 6)`.
 - Exact Taylor expansion of `F_{2,9,3}(1, 1+t, 1+2t)` confirmed `[t²] = -12` (matching Javaheri’s Eq. `(4.1)`), `[t³] = +69`, `[t⁴] = +441`, explaining why the strict local maximum at `t = 0` is overtaken on `t ∈ (0.1103, 0.2158)`.
 
-## 4. Formal Verification Phase
+## 4. Formal Verification & Follow-Up: Symmetric Cases and Large-`n` Sweep
 
 - Installed Lean 4 (`v4.37.1`) and Mathlib (`v4.37.1`, rev `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`).
-- Formalized definitions and `ConjectureMain` in `lean/Conjecture.lean` and all counterexamples, exact `NVal`/`NStar` determinations, and the descent lemma in `lean/Counterexample.lean`.
-- Verified zero errors, zero `sorry`/`admit`/custom axioms, and clean `#print axioms` output.
+- Formalized definitions and `ConjectureMain` in `lean/Conjecture.lean` and all three asymmetric counterexamples, exact `NVal`/`NStar` determinations, and the descent lemma in `lean/Counterexample.lean`.
+- Tested candidate corrected versions of Conjecture 1.3:
+  - Discovered the symmetric boundary counterexample at `(a, b) = (1/4, 1/4)`, `n = 4`, via the two-mode quartic expansion `[t⁴] = -28 + 48s - 16s² = 8 - 16(s - 3/2)²`, yielding the integer witness `y = (10, 11, 13, 11)` (`34,328,558 > 34,327,881`).
+  - Lifted it to the strict interior `aSym = 125001/500000 = 0.250002` using Bernoulli’s inequality (`one_add_mul_le_pow`).
+  - Swept 22+ points inside triangle region `(1.4)` (`n = 4–15`) and 24+ boundary points at `n = 5, 6, 7, 8` (both lower and upper branches across `a ∈ [0.02, 3.0]`); 0 violations found.
+  - Formalized the two symmetric disproofs and the three open corrected conjectures (`TriangleConjecture`, `SymmetricTriangleConjecture`, `LargeNConjecture`) in `lean/SymmetricCounterexample.lean`.
+- Verified `lake build` (6707 jobs, exit 0), zero `sorry`/`admit`/custom axioms, and clean `#print axioms` output across all 9 headline theorems (`[propext, Classical.choice, Quot.sound]`).

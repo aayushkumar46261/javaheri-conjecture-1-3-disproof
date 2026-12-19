@@ -8,7 +8,7 @@ You do **not** need graduate-level analysis to understand any part of this resul
 
 ## What Was Discovered?
 
-We proved that **Conjecture 1.3 is false** by finding three explicit all-integer counterexamples—and verified every claim in **Lean 4 + Mathlib** with zero `sorry`, zero `admit`, and zero custom axioms.
+We proved that **Conjecture 1.3 is false** — even when restricted to **symmetric** exponents ($a = b$) — by finding five explicit counterexamples (three asymmetric, two symmetric) and verifying every claim in **Lean 4 + Mathlib** with zero `sorry`, zero `admit`, and zero custom axioms.
 
 Our **primary counterexample** is:
 
@@ -54,10 +54,12 @@ Javaheri’s local second-variation test ($N^{\ast}$) correctly guarantees when 
    - `N(2, 9) = 2 < 3 = N*(2, 9)` (strict interior failure at `x = (5, 6, 7)`).
    - `N(1, 6) = 2 < 3 = N*(1, 6)` (boundary failure at `x = (2, 3, 4)`).
    - `N(1, 4) ≤ 3 < 4 = N*(1, 4)` (boundary failure at `n = 4`, `x = (7, 7, 9, 10)`).
-   - Therefore `ConjectureMain` is **false**.
-2. **Not established:**
-   - We did **not** determine the exact value of $N(1, 4)$ (only $N(1, 4) \le 3$).
-   - We did **not** test whether Conjecture 1.3 holds when restricted to symmetric exponents ($a = b$) or to the triangle region ($b \le a + 1, \enspace  a \le b + 1, \enspace  1 \le a + b$).
+   - `N(1/4, 1/4) ≤ 3 < 4 = N*(1/4, 1/4)` (symmetric boundary failure at `n = 4`, `x = (10^4, 11^4, 13^4, 11^4)`).
+   - `N(a_sym, a_sym) ≤ 3 < 4 = N*(a_sym, a_sym)` for `a_sym = 125001/500000 = 0.250002` (symmetric strict-interior failure, same vector!).
+   - Therefore `ConjectureMain`, `SymmetricConjecture`, and `SymmetricStrictConjecture` are all **false**.
+2. **Not established (still open):**
+   - We did **not** determine the exact values of $N(1, 4)$, $N(1/4, 1/4)$, or $N(a_{\text{sym}}, a_{\text{sym}})$ (only that each is $\le 3$).
+   - Three restricted versions remain **open** (0 violations in our numerical tests): the triangle region ($b \le a + 1, \enspace  a \le b + 1, \enspace  a + b \ge 1$), the symmetric triangle ($a = b > 1/2$), and the large-$n$ threshold ($N^{\ast}(a, b) \ge 5$).
    - Novelty is assessed only relative to arXiv and web searches through December 18, 2026 (see `../research/literature_review.md`).
 
 ---

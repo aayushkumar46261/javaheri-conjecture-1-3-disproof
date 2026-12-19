@@ -14,21 +14,31 @@ $$N^{\ast}(a, b) = \max\left\lbrace n \ge 1 : n = 1  \text{ or }  (a + b - 1)^2 
 
 Conjecture 1.3 asserts that $N(a, b) = N^{\ast}(a, b)$ for all $a, b \ge 0$ with $a + b \neq 1$.
 
-We construct three exact all-integer counterexamples:
+We construct five exact counterexamples (three asymmetric, two symmetric):
 
 | `(a, b)` | `c` | `n` | Vector `x` | `LHS` | `RHS` | Threshold | Proved Result |
 |---|---|---:|---|---:|---:|---|---|
 | **`(2, 9)`** | `6` | `3` | `(5, 6, 7)` | `32,406,756,786` | `32,374,804,900` | `100 < 108` *(strict)* | `N(2, 9) = 2 < 3 = N*(2, 9)` |
 | `(1, 6)` | `4` | `3` | `(2, 3, 4)` | `126,018` | `124,609` | `36 = 36` *(boundary)* | `N(1, 6) = 2 < 3 = N*(1, 6)` |
 | `(1, 4)` | `3` | `4` | `(7, 7, 9, 10)` | `5,832,552` | `5,832,225` | `16 = 16` *(boundary)* | `N(1, 4) ≤ 3 < 4 = N*(1, 4)` |
+| **`(1/4, 1/4)`** | `3/4` | `4` | `(10^4, 11^4, 13^4, 11^4)` | `34,328,558` | `34,327,881` | `1/4 = 1/4` *(boundary, sym.)* | `N(1/4, 1/4) ≤ 3 < 4 = N*(1/4, 1/4)` |
+| **`(a_sym, a_sym)`** | `3/4 + ε` | `4` | `(10^4, 11^4, 13^4, 11^4)` | `≥ 34,328,558·10^(2e)` | `≤ 34,327,881·13^(2e)` | strict *(sym., `a_sym = 125001/500000`)* | `N(a_sym, a_sym) ≤ 3 < 4 = N*(a_sym, a_sym)` |
 
-The primary counterexample `(2, 9)` lies **strictly inside** the second-variation stability region, showing that the conjecture fails even when `(1, 1, 1)` is a strict local maximum modulo scaling.
+Both `(2, 9)` and `(a_sym, a_sym)` lie **strictly inside** the second-variation stability region, showing that the conjecture fails even for symmetric exponents `a = b` and even when `(1, ..., 1)` is a strict local maximum modulo scaling.
+
+### Open Candidate Corrected Conjectures
+
+The following three restrictions survived all our numerical checks (including 22+ points in the triangle region and 24+ boundary points at `n = 5, 6, 7, 8` with 0 violations) and remain **open** (stated as unproved `Prop` definitions in `lean/SymmetricCounterexample.lean`):
+
+- `TriangleConjecture`: `N(a, b) = N*(a, b)` for `b ≤ a + 1`, `a ≤ b + 1`, `a + b ≥ 1`, `a + b ≠ 1`.
+- `SymmetricTriangleConjecture`: `N(a, a) = N*(a, a)` for `a > 1/2`.
+- `LargeNConjecture`: `N(a, b) = N*(a, b)` for `N*(a, b) ≥ 5` (`a + b ≠ 1`).
 
 ## Where to Start
 
 - **New to this proof or learning real analysis?** Read [`explanation/START_HERE.md`](explanation/START_HERE.md).
 - **Formal academic paper:** [`paper/main.pdf`](paper/main.pdf) (source: [`paper/main.tex`](paper/main.tex)).
-- **Lean 4 formalization:** [`lean/Conjecture.lean`](lean/Conjecture.lean) and [`lean/Counterexample.lean`](lean/Counterexample.lean).
+- **Lean 4 formalization:** [`lean/Conjecture.lean`](lean/Conjecture.lean), [`lean/Counterexample.lean`](lean/Counterexample.lean), and [`lean/SymmetricCounterexample.lean`](lean/SymmetricCounterexample.lean).
 - **Literature review & audit trail:** [`research/verification_report.md`](research/verification_report.md), [`research/literature_review.md`](research/literature_review.md), [`research/original_paper.md`](research/original_paper.md), and [`research/discovery_process.md`](research/discovery_process.md).
 
 ## Repository Structure
@@ -61,6 +71,7 @@ real-analysis-research/
 │   ├── lean-toolchain
 │   ├── Conjecture.lean
 │   ├── Counterexample.lean
+│   ├── SymmetricCounterexample.lean
 │   ├── Main.lean
 │   └── proofs/
 │       └── README.md
@@ -94,7 +105,7 @@ To run the summary check and axiom audit in one command:
 lake env lean Main.lean
 ```
 
-Expected output confirms the types of all five main theorems and reports:
+Expected output confirms the types of all nine main theorems and reports:
 `depends on axioms: [propext, Classical.choice, Quot.sound]` (zero `sorry`, zero `admit`, zero custom axioms).
 
 ### Opening in VS Code

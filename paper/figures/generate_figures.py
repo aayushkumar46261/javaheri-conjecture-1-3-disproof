@@ -192,6 +192,7 @@ def make_parameter_region():
         (2, 9, "(2, 9)  [N=2 < N*=3, strict]", -8, -10, "end"),
         (1, 6, "(1, 6)  [N=2 < N*=3]", 9, -6, "start"),
         (1, 4, "(1, 4)  [N≤3 < N*=4]", 9, -6, "start"),
+        (0.25, 0.25, "(1/4, 1/4) & strict  [N≤3 < N*=4]", 10, -4, "start"),
     ]
     for a, b, lbl, dx, dy, anc in ces:
         lines.append(f'<circle cx="{sx(a):.2f}" cy="{sy(b):.2f}" r="6" fill="#c62828" stroke="#fff" stroke-width="1.3"/>')

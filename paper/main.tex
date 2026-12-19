@@ -20,7 +20,7 @@
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\N}{\mathbb{N}}
 
-\title{Strict Counterexamples to a Conjecture of Javaheri on a Cyclic Arrangement Inequality}
+\title{Counterexamples to a Conjecture of Javaheri on a Cyclic Arrangement Inequality (Including Symmetric Cases)}
 \author{Aayush Kumar}
 \date{December 18, 2026}
 
@@ -34,7 +34,9 @@ We disprove Conjecture~1.3 of Mohammad Javaheri's paper \emph{``A new arrangemen
 \]
 holds for all nonnegative real numbers $x_1,\dots,x_n$ (indices modulo $n$), and let $N^*(a,b)$ be the upper bound derived from the second variation at the constant vector. Conjecture~1.3 asserts that $N(a,b)=N^*(a,b)$ for all $a,b\ge 0$ with $a+b\neq 1$.
 
-We construct three explicit all-integer counterexamples. Our primary example, $(a,b)=(2,9)$ with $c=6$, lies strictly inside the region where $N^*(2,9)=3$, meaning that the second variation at $(1,1,1)$ is strictly negative definite and the constant vector is a strict local maximum (modulo scaling). Nevertheless, at $(x_1,x_2,x_3)=(5,6,7)$ the inequality fails ($32{,}406{,}756{,}786 > 32{,}374{,}804{,}900$). Combining an exact polynomial factorization for $n=2$ with the descent property yields $N(2,9)=2 < 3 = N^*(2,9)$. We also record boundary counterexamples at $(a,b)=(1,6)$, $n=3$ ($N(1,6)=2<3=N^*(1,6)$) and $(a,b)=(1,4)$, $n=4$ ($N(1,4)\le 3<4=N^*(1,4)$). All statements and proofs of the counterexamples, the descent lemma, and the exact values of $N$ and $N^*$ are formally verified in Lean~4 (v4.37.1) with Mathlib without \texttt{sorry}, \texttt{admit}, or nonstandard axioms.
+We first construct three explicit all-integer asymmetric counterexamples. Our primary example, $(a,b)=(2,9)$ with $c=6$, lies strictly inside the region where $N^*(2,9)=3$, meaning that the second variation at $(1,1,1)$ is strictly negative definite and the constant vector is a strict local maximum (modulo scaling). Nevertheless, at $(x_1,x_2,x_3)=(5,6,7)$ the inequality fails ($32{,}406{,}756{,}786 > 32{,}374{,}804{,}900$), yielding $N(2,9)=2 < 3 = N^*(2,9)$. We also record boundary counterexamples at $(a,b)=(1,6)$, $n=3$ ($N(1,6)=2<3=N^*(1,6)$) and $(a,b)=(1,4)$, $n=4$ ($N(1,4)\le 3<4=N^*(1,4)$).
+
+Moreover, we prove that Conjecture~1.3 fails even in the \emph{symmetric} case $a=b$, both on the boundary and strictly inside the stability region: at $(a,b)=(1/4,1/4)$ with $x=(10^4,11^4,13^4,11^4)$ we obtain $34{,}328{,}558 > 34{,}327{,}881$ and hence $N(1/4,1/4)\le 3 < 4 = N^*(1/4,1/4)$, and by an elementary Bernoulli-inequality perturbation the same vector refutes the strictly interior symmetric parameter $a=b=125001/500000=0.250002$, giving $N(a,a)\le 3 < 4 = N^*(a,a)$. All five counterexamples, the descent lemma, and the exact values of $N$ and $N^*$ are formally verified in Lean~4 (v4.37.1) with Mathlib without \texttt{sorry}, \texttt{admit}, or nonstandard axioms. Finally, we examine candidate corrected versions of Conjecture~1.3 and highlight the three restricted formulations (the triangle region, $a=b>1/2$, and $N^*(a,b)\ge 5$) that remain open and survived our numerical tests.
 \end{abstract}
 
 \noindent\textbf{MSC (2020):} 26D15, 26D20, 68V20. \\
@@ -150,10 +152,18 @@ N(1,6) = 2 < 3 = N^*(1,6).
 \[
 N(1,4) \le 3 < 4 = N^*(1,4).
 \]
+\item For the symmetric boundary point $(a,b)=(1/4,1/4)$ (so $c=3/4$), we have $N^*(1/4,1/4)=4$ (boundary equality $(2a-1)^2 = 1/4 = 4a^2$) and \eqref{eq:main} fails at $n=4$ for $x=(10^4, 11^4, 13^4, 11^4)$ ($34{,}328{,}558 > 34{,}327{,}881$), so
+\[
+N(1/4, 1/4) \le 3 < 4 = N^*(1/4, 1/4).
+\]
+\item For the symmetric strictly interior point $(a,b)=(a_{\mathrm{sym}}, a_{\mathrm{sym}})$ with $a_{\mathrm{sym}} = 125001/500000 = 0.250002$, we have $N^*(a_{\mathrm{sym}}, a_{\mathrm{sym}})=4$ with strict inequality $(2a_{\mathrm{sym}}-1)^2 < 4a_{\mathrm{sym}}^2$, yet \eqref{eq:main} fails at $n=4$ for the same vector $x=(10^4, 11^4, 13^4, 11^4)$, so
+\[
+N(a_{\mathrm{sym}}, a_{\mathrm{sym}}) \le 3 < 4 = N^*(a_{\mathrm{sym}}, a_{\mathrm{sym}}).
+\]
 \end{enumerate}
 \end{theorem}
 
-Part~(i) is especially noteworthy because it disproves not only Conjecture~\ref{conj:main} as stated, but also any weakening that excludes boundary points where $(a+b-1)^2 = 8ab\sin^2(\pi/n)$.
+Part~(i) disproves not only Conjecture~\ref{conj:main} as stated, but also any weakening that excludes boundary points where $(a+b-1)^2 = 8ab\sin^2(\pi/n)$. Parts~(iv) and~(v) show that restricting to \emph{symmetric} exponents $a=b$ does not rescue the conjecture either---not even when the second variation is strictly negative definite at $n=N^*(a,a)$.
 
 %=====================================================================
 \section{Construction and Intuition}\label{sec:construction}
@@ -255,13 +265,15 @@ Figure~\ref{fig:region} places all three counterexamples in the $(a,b)$-plane re
     % Points tested in Javaheri §8
     \foreach \pa/\pb in {1/1, 1.5/1.5, 2/2, 3/3, 1/2, 0.5/1.5, 2/2.5, 2.5/3, 0.3/1.2, 1.2/0.6, 0.2/1.5, 0.1/1.3, 1/2.6, 3/6, 0.05/0.8}
       \fill[black!65] (\pa,\pb) circle[x radius=0.04, y radius=0.12];
-    % Our three counterexamples
+    % Our counterexamples
     \fill[red!80!black] (2,9) circle[x radius=0.065, y radius=0.20];
     \node[above right, font=\scriptsize\bfseries, red!70!black] at (2.05,9.0) {$(2,9)$ strict};
     \fill[red!80!black] (1,6) circle[x radius=0.065, y radius=0.20];
     \node[right, font=\scriptsize\bfseries, red!70!black] at (1.07,6.05) {$(1,6)$};
     \fill[red!80!black] (1,4) circle[x radius=0.065, y radius=0.20];
     \node[right, font=\scriptsize\bfseries, red!70!black] at (1.07,4.0) {$(1,4)$};
+    \fill[red!80!black] (0.25,0.25) circle[x radius=0.065, y radius=0.20];
+    \node[right, font=\scriptsize\bfseries, red!70!black] at (0.33,0.32) {$(\tfrac14,\tfrac14)$ \& strict};
     \node[font=\scriptsize, green!40!black] at (3.0,2.7) {triangle region \eqref{eq:triangle}};
   \end{scope}
   % Frame and ticks
@@ -276,7 +288,7 @@ Figure~\ref{fig:region} places all three counterexamples in the $(a,b)$-plane re
   \node[font=\scriptsize, blue!70!black] at (3.25,8.2) {$b=(\sqrt{a}+1)^2$};
   \node[font=\scriptsize, blue!70!black] at (1.15,10.8) {$(a+b-1)^2=6ab$};
 \end{tikzpicture}
-\caption{The parameter plane $(a,b) \in [0,4]\times[0,12]$ showing the triangle region \eqref{eq:triangle} (green), the upper boundary $b=(\sqrt{a}+1)^2$ of $\{N^*(a,b)\ge 4\}$ (solid blue), the upper boundary $b=2a+1+\sqrt{3a^2+6a}$ of $\{N^*(a,b)\ge 3\}$ (dashed blue), the fifteen points explicitly cited in Section~8 of \cite{javaheri2026} (gray), and our three counterexamples (red).}
+\caption{The parameter plane $(a,b) \in [0,4]\times[0,12]$ showing the triangle region \eqref{eq:triangle} (green), the boundary curves of $\{N^*(a,b)\ge 4\}$ (solid blue) and $\{N^*(a,b)\ge 3\}$ (dashed blue), the fifteen points explicitly cited in Section~8 of \cite{javaheri2026} (gray), and our counterexamples (red), including the symmetric boundary point $(1/4,1/4)$ and its adjacent strict-interior point $(0.250002, 0.250002)$.}
 \label{fig:region}
 \end{figure}
 
@@ -399,14 +411,70 @@ P_{1,4}(x) &= 7^3 + 7^3 + 9^3 + 10^3 = 343 + 343 + 729 + 1{,}000 = 2{,}415, \\
 P_{1,4}(x)^2 &= 2{,}415^2 = 5{,}832{,}225.
 \end{align*}
 Since $5{,}832{,}552 - 5{,}832{,}225 = 327 > 0$, Lemma~\ref{lem:descent} gives $n \notin \mathcal{V}(1,4)$ for all $n \ge 4$. Because $1 \in \mathcal{V}(1,4)$ and every element of $\mathcal{V}(1,4)$ is at most $3$, we have $N(1,4) \le 3 < 4 = N^*(1,4)$.
+
+\medskip
+\noindent\textbf{Part (iv): $(a,b)=(1/4,1/4)$, $c=3/4$.}
+Here $(a+b-1)^2 = 1/4$ and $8ab = 1/2$. For $n=4$, $8ab\sin^2(\pi/4) = (1/2)(1/2) = 1/4 \ge 1/4$; for $n \ge 5$, the strict bound in Lemma~\ref{lem:sinbounds} gives $(1/2)\sin^2(\pi/n) < 1/4$. Thus $N^*(1/4,1/4) = 4$.
+
+Substituting $x_i = y_i^4$ converts \eqref{eq:main} for $n=4$ into
+\[
+\left(\sum_{i=1}^4 y_i^4\right)\left(\sum_{i=1}^4 y_i y_{i+1}\right) \le \left(\sum_{i=1}^4 y_i^3\right)^2.
+\]
+(As a conceptual check, along the two-mode perturbation $y(t) = \mathbf{1} + t(-1,0,1,0) + st^2(1,-1,1,-1)$ the coefficients of $t^0, t^1, t^2, t^3$ all vanish identically, while the quartic coefficient equals
+\[
+-28 + 48s - 16s^2 = 8 - 16\left(s - \tfrac{3}{2}\right)^2.
+\]
+Thus a pure first-harmonic perturbation ($s=0$) yields $-28 < 0$, whereas coupling it with the second harmonic at $s=3/2$ yields $+8 > 0$.)
+
+Evaluating directly at the integer quadruple $y = (10, 11, 13, 11)$, i.e.\ $x = (10^4, 11^4, 13^4, 11^4)$, gives
+\begin{align*}
+S(x) &= 10^4 + 11^4 + 13^4 + 11^4 = 10{,}000 + 14{,}641 + 28{,}561 + 14{,}641 = 67{,}843, \\
+A_{1/4,1/4}(x) &= 10\cdot 11 + 11\cdot 13 + 13\cdot 11 + 11\cdot 10 = 110 + 143 + 143 + 110 = 506, \\
+S(x)A_{1/4,1/4}(x) &= 67{,}843 \cdot 506 = 34{,}328{,}558, \\
+P_{1/4,1/4}(x) &= 10^3 + 11^3 + 13^3 + 11^3 = 1{,}000 + 1{,}331 + 2{,}197 + 1{,}331 = 5{,}859, \\
+P_{1/4,1/4}(x)^2 &= 5{,}859^2 = 34{,}327{,}881.
+\end{align*}
+Since $34{,}328{,}558 - 34{,}327{,}881 = 677 > 0$, Lemma~\ref{lem:descent} gives $n \notin \mathcal{V}(1/4,1/4)$ for all $n \ge 4$, hence $N(1/4,1/4) \le 3 < 4 = N^*(1/4,1/4)$.
+
+\medskip
+\noindent\textbf{Part (v): $(a,b)=(a_{\mathrm{sym}}, a_{\mathrm{sym}})$ with $a_{\mathrm{sym}} = 125001/500000$.}
+Write $a_{\mathrm{sym}} = 1/4 + \varepsilon$ with $\varepsilon = 1/500000$, and put $e = 4\varepsilon = 1/125000$, so $4a_{\mathrm{sym}} = 1+e$ and $4c_{\mathrm{sym}} = 3+e$.
+\begin{itemize}
+\item \emph{Computation of $N^*(a_{\mathrm{sym}}, a_{\mathrm{sym}})$.} For $n=4$,
+\[
+8a_{\mathrm{sym}}^2 \sin^2\!\frac{\pi}{4} = 4a_{\mathrm{sym}}^2 = 0.250004000016 > 0.249996000016 = (2a_{\mathrm{sym}}-1)^2,
+\]
+so $4 \in \mathcal{S}(a_{\mathrm{sym}}, a_{\mathrm{sym}})$ strictly. For every $n \ge 5$, using $0 \le \sin(\pi/n) \le \pi/n \le \pi/5 < 3.15/5$, we have $\sin^2(\pi/n) < (3.15/5)^2 = 0.3969 < 2/5$, and therefore
+\[
+8a_{\mathrm{sym}}^2 \sin^2\!\frac{\pi}{n} < \frac{16}{5} a_{\mathrm{sym}}^2 = 0.2000032000128 < (2a_{\mathrm{sym}}-1)^2.
+\]
+Hence $N^*(a_{\mathrm{sym}}, a_{\mathrm{sym}}) = 4$.
+
+\item \emph{Failure at $n=4$.} Test the same vector $x = (10^4, 11^4, 13^4, 11^4)$ with $y = (10,11,13,11) \in [10,13]^4$. Because $e > 0$, we have $x_i^{a_{\mathrm{sym}}} = y_i^{1+e} \ge y_i \cdot 10^e$ and $x_i^{c_{\mathrm{sym}}} = y_i^{3+e} \le y_i^3 \cdot 13^e$ for each $i$. Using the exact sums from Part~(iv),
+\[
+S(x)A_{a_{\mathrm{sym}},a_{\mathrm{sym}}}(x) \ge 34{,}328{,}558 \cdot (10^e)^2,
+\qquad
+P_{a_{\mathrm{sym}},a_{\mathrm{sym}}}(x)^2 \le 34{,}327{,}881 \cdot (13^e)^2.
+\]
+If \eqref{eq:main} held for $x$, dividing by $34{,}327{,}881 \cdot (10^e)^2$ would yield
+\[
+1 + \frac{677}{34{,}327{,}881} = \frac{34{,}328{,}558}{34{,}327{,}881} \le \left(\frac{13}{10}\right)^{2e} = \left(\frac{13}{10}\right)^{1/62500}.
+\]
+Raising both sides to the $62{,}500$-th power and applying Bernoulli's inequality $(1+r)^k \ge 1 + kr$ gives
+\[
+\frac{13}{10} \ge \left(1 + \frac{677}{34{,}327{,}881}\right)^{62500}
+\ge 1 + \frac{62{,}500 \cdot 677}{34{,}327{,}881} \approx 2.2326 > \frac{13}{10},
+\]
+a contradiction. Thus $4 \notin \mathcal{V}(a_{\mathrm{sym}}, a_{\mathrm{sym}})$. By Lemma~\ref{lem:descent}, $N(a_{\mathrm{sym}}, a_{\mathrm{sym}}) \le 3 < 4 = N^*(a_{\mathrm{sym}}, a_{\mathrm{sym}})$.
+\end{itemize}
 \end{proof}
 
 %=====================================================================
 \section{Formal Verification in Lean 4}\label{sec:lean}
 
-The definitions of Section~\ref{sec:bg}, Conjecture~\ref{conj:main}, Lemmas~\ref{lem:sinbounds} and \ref{lem:descent}, and all three parts of Theorem~\ref{thm:disproof} have been formally verified in Lean~4 \cite{demoura2021lean} (version \texttt{4.37.1}, Lake \texttt{5.0.0-src+6be762c}) using Mathlib \cite{mathlib2020} (revision \texttt{58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf}, tag \texttt{v4.37.1}).
+The definitions of Section~\ref{sec:bg}, Conjecture~\ref{conj:main}, Lemmas~\ref{lem:sinbounds} and \ref{lem:descent}, and all five parts of Theorem~\ref{thm:disproof} have been formally verified in Lean~4 \cite{demoura2021lean} (version \texttt{4.37.1}, Lake \texttt{5.0.0-src+6be762c}) using Mathlib \cite{mathlib2020} (revision \texttt{58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf}, tag \texttt{v4.37.1}).
 
-The formalization comprises two library modules under \texttt{lean/}:
+The formalization comprises three library modules under \texttt{lean/}:
 \begin{itemize}
 \item \texttt{Conjecture.lean} defines \texttt{CyclicIneqHolds}, \texttt{ValidLengths}, \texttt{NVal}, \texttt{StarSet}, \texttt{NStar}, and
 \begin{quote}
@@ -417,25 +485,52 @@ The formalization comprises two library modules under \texttt{lean/}:
 \texttt{sin\_sq\_pi\_div\_le\_half} and \texttt{sin\_sq\_pi\_div\_lt\_half}, \\
 the base case \texttt{cyclicIneqHolds\_one}, \\
 the descent lemmas \texttt{descent} and \texttt{not\_cyclicIneqHolds\_of\_le}, \\
-and the main results:
+and the asymmetric disproofs:
 \begin{itemize}[leftmargin=1.5em]
 \item \texttt{NVal\_2\_9 : NVal 2 9 = 2} and \texttt{NStar\_2\_9 : NStar 2 9 = 3} (via \texttt{IsGreatest}),
 \item \texttt{disproof\_conjecture\_main :} $\neg$ \texttt{ConjectureMain},
 \item \texttt{NVal\_lt\_NStar\_1\_6 : NVal 1 6 < NStar 1 6},
 \item \texttt{NVal\_lt\_NStar\_1\_4 : NVal 1 4 < NStar 1 4}.
 \end{itemize}
+\item \texttt{SymmetricCounterexample.lean} defines the refuted symmetric restrictions \\
+\texttt{SymmetricConjecture} ($a=b\ge 0$, $2a\neq 1$) and \\
+\texttt{SymmetricStrictConjecture} ($a=b>1/4$, $2a\neq 1$), records the three remaining \emph{open} candidate conjectures (\texttt{TriangleConjecture}, \texttt{SymmetricTriangleConjecture}, and \texttt{LargeNConjecture}) as unproved \texttt{Prop} statements, and formally proves:
+\begin{itemize}[leftmargin=1.5em]
+\item \texttt{NVal\_lt\_NStar\_quarter : NVal (1/4) (1/4) < NStar (1/4) (1/4)},
+\item \texttt{disproof\_symmetric\_conjecture :} $\neg$ \texttt{SymmetricConjecture},
+\item \texttt{NVal\_lt\_NStar\_sym\_strict : NVal aSym aSym < NStar aSym aSym} (where \texttt{aSym := 125001 / 500000}),
+\item \texttt{disproof\_symmetric\_strict\_conjecture :} $\neg$ \texttt{SymmetricStrictConjecture}.
+\end{itemize}
 \end{itemize}
 
-\emph{Scope and axiom audit.} Note that the Lean formalization does \emph{not} re-prove Theorem~1.2 of \cite{javaheri2026} (the general second-variation bound $N(a,b)\le N^*(a,b)$) or the general finiteness theorem of Proposition~4.1 for arbitrary $(a,b)$ with $a+b\neq 1$; those are not needed to refute Conjecture~\ref{conj:main}. Instead, for the specific parameters $(2,9)$ and $(1,6)$ we prove \texttt{IsGreatest} directly for both $\mathcal{V}(a,b)$ and $\mathcal{S}(a,b)$ (and for $(1,4)$ we prove \texttt{IsGreatest (StarSet 1 4) 4} and \texttt{NVal 1 4} $\le 3$), eliminating any dependence on the default value of \texttt{sSup} on unbounded sets.
+\emph{Scope and axiom audit.} Note that the Lean formalization does \emph{not} re-prove Theorem~1.2 of \cite{javaheri2026} (the general second-variation bound $N(a,b)\le N^*(a,b)$) or the general finiteness theorem of Proposition~4.1 for arbitrary $(a,b)$ with $a+b\neq 1$; those are not needed to refute Conjecture~\ref{conj:main} or its symmetric restrictions. Instead, we prove \texttt{IsGreatest} directly for $\mathcal{S}(a,b)$ in all five cases and for $\mathcal{V}(a,b)$ for $(2,9)$ and $(1,6)$ (and \texttt{NVal a b} $\le 3$ for $(1,4)$, $(1/4,1/4)$, and $(a_{\mathrm{sym}}, a_{\mathrm{sym}})$), eliminating any dependence on the default value of \texttt{sSup} on unbounded sets. Note that in \texttt{SymmetricCounterexample.lean}, the Bernoulli-inequality contradiction is packaged as a generic helper quantified over $(q,r,k)$ so that Lean's kernel never unfolds \texttt{npowRec} on the exponent $62{,}500$.
 
-The build (\texttt{lake build}) succeeds with exit code $0$ and zero occurrences of \texttt{sorry}, \texttt{admit}, or user-declared \texttt{axiom}. Running \texttt{\#print axioms} confirms that all five main theorems listed above depend exclusively on Lean's three standard axioms: \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+The build (\texttt{lake build}, 6707 jobs) succeeds with exit code $0$ and zero occurrences of \texttt{sorry}, \texttt{admit}, or user-declared \texttt{axiom}. Running \texttt{lake env lean Main.lean} executes \texttt{\#print axioms} and confirms that all nine headline theorems listed above depend exclusively on Lean's three standard axioms: \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
 
 %=====================================================================
-\section{Discussion and Implications}\label{sec:discussion}
+\section{Discussion and Candidate Corrected Conjectures}\label{sec:discussion}
 
-Our counterexamples expose a conceptual limitation of local-stability heuristics for non-convex homogeneous inequalities. In \cite{javaheri2026}, the bound $N^*(a,b)$ measures only the sign of the quadratic form \eqref{eq:quadform} at the constant vector. Because $a \neq b$ breaks the reversal symmetry $x_i \mapsto x_{n+1-i}$, the third variation is nonzero, and large asymmetric perturbations can push $F_{a,b,n}$ above zero even when the Hessian at $(1,\dots,1)$ is strictly negative definite (as for $(a,b)=(2,9)$).
+Our counterexamples expose a conceptual limitation of local-stability heuristics for non-convex homogeneous inequalities. In \cite{javaheri2026}, the bound $N^*(a,b)$ measures only the sign of the quadratic form \eqref{eq:quadform} at the constant vector. When $a \neq b$, reversal symmetry is broken and the third variation pushes $F_{a,b,n}$ above zero even when the Hessian at $(1,\dots,1)$ is strictly negative definite (as for $(a,b)=(2,9)$). Even when $a = b$ (so the third variation vanishes by symmetry for $n=4$), a \emph{quartic} interaction between the first harmonic $(-1,0,1,0)$ and the second harmonic $(1,-1,1,-1)$ turns positive at $(1/4,1/4)$ and persists into the strict interior $a = b = 0.250002$.
 
-Notably, all three counterexamples lie strictly \emph{outside} the triangle region \eqref{eq:triangle} ($b \le a+1$, $a \le b+1$, $1 \le a+b$). This raises a refined open question: does $N(a,b) = N^*(a,b)$ hold when restricted to the triangle region \eqref{eq:triangle}, or to symmetric exponents $a=b$? Our preliminary numerical checks inside \eqref{eq:triangle} and for $a=b$ did not uncover any counterexamples, though numerical agreement alone provides no proof.
+\medskip
+\noindent\textbf{Which restrictions fail?}
+Taken together, Parts~(i)--(v) of Theorem~\ref{thm:disproof} (plus boundary numerical failures at $(0.2, 0.2511)$ for $n=3$ and $(0.2, 0.3056)$ for $n=4$) rule out every simple fix below:
+\begin{itemize}
+\item \emph{Strict interior only} (excluding $(a+b-1)^2 = 8ab\sin^2(\pi/n)$): refuted by $(2,9)$ at $n=3$ and $(a_{\mathrm{sym}}, a_{\mathrm{sym}})$ at $n=4$.
+\item \emph{Symmetric exponents $a=b$ only}, or \emph{symmetric plus strict interior}: refuted by $(1/4,1/4)$ and $(a_{\mathrm{sym}}, a_{\mathrm{sym}})$ at $n=4$.
+\item \emph{$a+b>1$ only}, or \emph{bounded ratio $b/a$}: refuted by $(1/4,1/4)$ and $(a_{\mathrm{sym}}, a_{\mathrm{sym}})$ (where $b/a = 1$) and by $(2,9)$ (where $a+b=11>1$).
+\item \emph{$n \ge 4$ only}: refuted by $(1,4)$, $(1/4,1/4)$, and $(a_{\mathrm{sym}}, a_{\mathrm{sym}})$ at $n=4$.
+\end{itemize}
+
+\medskip
+\noindent\textbf{Open candidate corrected conjectures.}
+All five formally refuted counterexamples lie strictly \emph{outside} the triangle region \eqref{eq:triangle} and satisfy $N^*(a,b) \le 4$. This isolates three natural corrected statements (formalized as unproved \texttt{Prop} definitions in \texttt{SymmetricCounterexample.lean}):
+\begin{enumerate}
+\item \emph{Triangle-region conjecture (\texttt{TriangleConjecture}):} $N(a,b) = N^*(a,b)$ for all $a,b \ge 0$ satisfying \eqref{eq:triangle} ($b \le a+1$, $a \le b+1$, $a+b \ge 1$) with $a+b \neq 1$.
+\item \emph{Symmetric triangle conjecture (\texttt{SymmetricTriangleConjecture}):} $N(a,a) = N^*(a,a)$ for all $a > 1/2$.
+\item \emph{Large-$n$ threshold conjecture (\texttt{LargeNConjecture}):} $N(a,b) = N^*(a,b)$ for all $a,b \ge 0$ with $a+b \neq 1$ and $N^*(a,b) \ge 5$.
+\end{enumerate}
+In exploratory numerical searches using two-harmonic perturbations and multi-start random hill-climbing, we observed zero violations across 22+ interior and boundary points in the triangle region \eqref{eq:triangle} ($n=4$--$15$) and zero violations across 24+ tested boundary points with $N^*(a,b) \in \{5,6,7,8\}$ (both lower and upper branches across $a \in [0.02, 3.0]$). We emphasize that these numerical tests are strictly exploratory and provide no proof of any of the three open statements.
 
 %=====================================================================
 \section{Limitations}\label{sec:limitations}
@@ -443,14 +538,14 @@ Notably, all three counterexamples lie strictly \emph{outside} the triangle regi
 \begin{enumerate}
 \item \emph{Literature coverage.} Open-status checks were conducted through December~18, 2026 via arXiv API queries and web search. MathSciNet and zbMATH Open were not directly queried, and very recent private or unindexed work may exist.
 \item \emph{Status of the source paper.} The conjecture appears in the revised arXiv preprint \cite{javaheri2026} (October~24, 2026), which extends the peer-reviewed 2006 article \cite{javaheri2006}. Conjecture~1.3 itself originates in the 2026 revision and had not yet undergone independent journal refereeing as of December~2026.
-\item \emph{Scope of the disproof.} We do not determine the exact value of $N(1,4)$ (only $N(1,4) \le 3 < 4 = N^*(1,4)$), nor do we characterize the exact subset of $[0,\infty)^2$ on which $N(a,b) = N^*(a,b)$ holds.
-\item \emph{Scope of formalization.} Lean~4 verifies the disproof of \texttt{ConjectureMain} together with the exact values of $N$ and $N^*$ for $(2,9)$ and $(1,6)$ and the inequality for $(1,4)$, but does not formalize Theorems~1.1, 1.2, 1.4, or 1.5 of \cite{javaheri2026}.
+\item \emph{Scope of the disproof.} We do not determine the exact values of $N(1,4)$, $N(1/4,1/4)$, or $N(a_{\mathrm{sym}}, a_{\mathrm{sym}})$ (only that each is at most $3 < 4 = N^*$), nor do we prove any of the three open corrected conjectures.
+\item \emph{Scope of formalization.} Lean~4 verifies the disproofs of \texttt{ConjectureMain}, \texttt{SymmetricConjecture}, and \\ \texttt{SymmetricStrictConjecture} together with all five counterexample comparisons, but does not formalize Theorems~1.1, 1.2, 1.4, or 1.5 of \cite{javaheri2026} or the open conjectures above.
 \end{enumerate}
 
 %=====================================================================
 \section{Conclusion}\label{sec:conclusion}
 
-Conjecture~1.3 of Javaheri \cite{javaheri2026} is false. For $(a,b)=(2,9)$, $(1,6)$, and $(1,4)$, the global threshold $N(a,b)$ is strictly smaller than the local second-variation threshold $N^*(a,b)$. The case $(a,b)=(2,9)$ with $x=(5,6,7)$ demonstrates that this failure occurs even when the constant vector is a strict local maximum modulo scaling. All core claims are completely proved by elementary means and machine-checked in Lean~4 with Mathlib.
+Conjecture~1.3 of Javaheri \cite{javaheri2026} is false, both in general and when restricted to symmetric exponents $a=b$. For $(a,b)=(2,9)$ and $(1,6)$ at $n=3$, and for $(1,4)$, $(1/4,1/4)$, and $(125001/500000, 125001/500000)$ at $n=4$, the global threshold $N(a,b)$ is strictly smaller than the local second-variation threshold $N^*(a,b)$. Both $(2,9)$ and $(125001/500000, 125001/500000)$ demonstrate that failure occurs even when the constant vector is a strict local maximum modulo scaling. All five counterexamples and the refutations of \texttt{ConjectureMain}, \\ \texttt{SymmetricConjecture}, and \texttt{SymmetricStrictConjecture} are completely proved by elementary means and machine-checked in Lean~4 with Mathlib. Whether $N(a,b)=N^*(a,b)$ holds on the triangle region \eqref{eq:triangle}, for $a=b>1/2$, or for $N^*(a,b)\ge 5$ remains open.
 
 \bibliographystyle{plain}
 \bibliography{references}

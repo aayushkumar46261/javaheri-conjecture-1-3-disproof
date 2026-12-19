@@ -1,6 +1,6 @@
 # Reading the Lean 4 Formalization
 
-This guide translates our Lean 4 files (`../lean/Conjecture.lean` and `../lean/Counterexample.lean`) into everyday math so you can read and verify every single line yourself.
+This guide translates our Lean 4 files (`../lean/Conjecture.lean`, `../lean/Counterexample.lean`, and `../lean/SymmetricCounterexample.lean`) into everyday math so you can read and verify every single line yourself.
 
 ---
 
@@ -128,14 +128,23 @@ theorem disproof_conjecture_main : ¬ ConjectureMain := by
 
 ---
 
+## Part 3: `lean/SymmetricCounterexample.lean`
+
+Extends `Conjecture.lean` and `Counterexample.lean` without modifying either file:
+- **Refuted symmetric statements:** `SymmetricConjecture` (`a = b ≥ 0`, `2a ≠ 1`) and `SymmetricStrictConjecture` (`a = b > 1/4`, `2a ≠ 1`).
+- **Open corrected conjectures** (recorded as unproved `Prop` definitions): `TriangleConjecture`, `SymmetricTriangleConjecture`, and `LargeNConjecture`.
+- **`not_cyclicIneqHolds_quarter_4` & `disproof_symmetric_conjecture`:** Plugs `![10 ^ 4, 11 ^ 4, 13 ^ 4, 11 ^ 4]` into `CyclicIneqHolds (1 / 4) (1 / 4) 4`, rewrites `(y ^ 4) ^ (1/4) = y` and `(y ^ 4) ^ (3/4) = y ^ 3`, and discharges `34328558 ≤ 34327881` with `norm_num`.
+- **`sin_sq_pi_div_lt_two_fifths`:** Bounds `sin(π / n) ≤ π / n ≤ π / 5 < 3.15 / 5` using `Real.sin_le` and `Real.pi_lt_d2`, giving `sin²(π / n) < 2/5` for all `n ≥ 5`.
+- **`not_cyclicIneqHolds_sym_strict_4` & `disproof_symmetric_strict_conjecture`:** Sets `aSym := 125001 / 500000` and `e := 1 / 125000`, bounds `10^e ≤ y_i^e ≤ 13^e`, and derives a contradiction via a generic Bernoulli helper (`one_add_mul_le_pow` quantified over `(q, r, k)` so Lean never unfolds `npowRec` on `62500`).
+
+---
+
 ## Trust & Axiom Audit
 
-Lean checks proofs with a tiny trusted kernel. When you run:
-```lean
-#print axioms JavaheriArrangement.disproof_conjecture_main
-```
-Lean reports:
+Lean checks proofs with a tiny trusted kernel. Running `lake env lean Main.lean` checks all nine headline theorems and reports for every single one:
+
 ```text
-[propext, Classical.choice, Quot.sound]
+depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
 Those are Lean’s **three standard foundational axioms** — no `sorryAx`, no custom axioms, and no unverified computation.

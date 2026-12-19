@@ -77,12 +77,44 @@ See `../paper/figures/f_along_line.svg` for a plot of this curve!
 
 ---
 
-## Summary of All Three Counterexamples
+## Symmetric Counterexamples ($a = b$): Why Even Symmetry Fails
+
+Wait — if $a = b$, the third derivative vanishes for $n = 4$ by symmetry. So could symmetry save Conjecture 1.3? **No!**
+
+### 1. Boundary: $(a, b) = (1/4, 1/4)$, $c = 3/4$, $n = 4$
+Here $(2a - 1)^2 = 1/4 = 4a^2$, and for $n \ge 5$, $\sin^2(\pi/n) < 1/2$, so $N^{\ast}(1/4, 1/4) = 4$.
+
+Set $x_i = y_i^4$ so the inequality becomes $\sum y_i^4 \sum y_i y_{i+1} \le (\sum y_i^3)^2$. Along the two-mode curve
+
+$$y(t) = (1, 1, 1, 1) + t(-1, 0, 1, 0) + s t^2 (1, -1, 1, -1),$$
+
+the $t^0, t^1, t^2, t^3$ terms all vanish, and the $t^4$ coefficient is $-28 + 48s - 16s^2 = 8 - 16(s - 3/2)^2$. So a pure wave ($s = 0$) looks fine ($-28 < 0$), but adding the second harmonic ($s = 3/2$) flips it positive ($+8 > 0$)!
+
+For $y = (10, 11, 13, 11)$, i.e. $x = (10^4, 11^4, 13^4, 11^4)$:
+- $S(x) = 10^4 + 11^4 + 13^4 + 11^4 = 67{,}843$
+- $A(x) = 10 \cdot 11 + 11 \cdot 13 + 13 \cdot 11 + 11 \cdot 10 = 506$
+- $\text{LHS} = 67{,}843 \times 506 = \mathbf{34{,}328{,}558}$
+- $P(x) = 10^3 + 11^3 + 13^3 + 11^3 = 5{,}859$
+- $\text{RHS} = 5{,}859^2 = \mathbf{34{,}327{,}881}$
+- $\text{LHS} - \text{RHS} = \mathbf{+677 > 0}$, so $N(1/4, 1/4) \le 3 < 4 = N^{\ast}(1/4, 1/4)$.
+
+### 2. Strict Interior: $a = b = a_{\text{sym}} = 125001/500000 = 0.250002$
+Let $e = 4(a_{\text{sym}} - 1/4) = 1/125000$. Strictly inside the $N^{\ast} = 4$ region:
+- $(2a_{\text{sym}} - 1)^2 = 0.249996000016 < 0.250004000016 = 4a_{\text{sym}}^2$, while for $n \ge 5$, $\sin^2(\pi/n) < (3.15/5)^2 < 2/5$, giving $N^{\ast}(a_{\text{sym}}, a_{\text{sym}}) = 4$.
+- On the same vector $x = (10^4, 11^4, 13^4, 11^4)$ (with $y_i \in [10, 13]$), we have $\text{LHS} \ge 34{,}328{,}558 \cdot (10^e)^2$ and $\text{RHS} \le 34{,}327{,}881 \cdot (13^e)^2$.
+- If $\text{LHS} \le \text{RHS}$, raising $34{,}328{,}558 / 34{,}327{,}881 \le (13/10)^{2e}$ to the $62{,}500$-th power gives $(1 + 677/34{,}327{,}881)^{62500} \le 13/10$.
+- By Bernoulli’s inequality, the left side is at least $1 + 62{,}500 \cdot 677 / 34{,}327{,}881 \approx 2.2326 > 1.3$ — contradiction!
+
+---
+
+## Summary of All Five Counterexamples
 
 | $(a, b)$ | $c$ | $n$ | $x$ | LHS | RHS | LHS $-$ RHS | Threshold | Status |
 |---|---|---|---|---:|---:|---:|---|---|
 | **$(2, 9)$** | $6$ | $3$ | $(5, 6, 7)$ | $32{,}406{,}756{,}786$ | $32{,}374{,}804{,}900$ | $+31{,}951{,}886$ | $100 < 108$ (strict) | $N = 2 < N^{\ast} = 3$ |
 | $(1, 6)$ | $4$ | $3$ | $(2, 3, 4)$ | $126{,}018$ | $124{,}609$ | $+1{,}409$ | $36 = 36$ (boundary) | $N = 2 < N^{\ast} = 3$ |
 | $(1, 4)$ | $3$ | $4$ | $(7, 7, 9, 10)$ | $5{,}832{,}552$ | $5{,}832{,}225$ | $+327$ | $16 = 16$ (boundary) | $N \le 3 < N^{\ast} = 4$ |
+| **$(1/4, 1/4)$** | $3/4$ | $4$ | $(10^4, 11^4, 13^4, 11^4)$ | $34{,}328{,}558$ | $34{,}327{,}881$ | $+677$ | $1/4 = 1/4$ (sym. boundary) | $N \le 3 < N^{\ast} = 4$ |
+| **$(a_{\text{sym}}, a_{\text{sym}})$** | $3/4 + \varepsilon$ | $4$ | $(10^4, 11^4, 13^4, 11^4)$ | $\ge 34{,}328{,}558 \cdot 10^{2e}$ | $\le 34{,}327{,}881 \cdot 13^{2e}$ | $> 0$ (Bernoulli) | sym. strict | $N \le 3 < N^{\ast} = 4$ |
 
-Notice that $(1, 6)$ has the smallest numbers to check by hand, while $(2, 9)$ is the strongest logically because it lies *strictly inside* the second-variation stability region.
+Notice that $(1, 6)$ has the smallest numbers to check by hand, while $(2, 9)$ and $(a_{\text{sym}}, a_{\text{sym}})$ are the strongest logically because they lie *strictly inside* the second-variation stability region.

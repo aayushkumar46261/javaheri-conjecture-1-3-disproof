@@ -53,6 +53,8 @@
 <text x="231.00" y="217.00" text-anchor="start" font-size="11" font-weight="bold" fill="#9b1c1c">(1, 6)  [N=2 < N*=3]</text>
 <circle cx="222.00" cy="282.67" r="6" fill="#c62828" stroke="#fff" stroke-width="1.3"/>
 <text x="231.00" y="276.67" text-anchor="start" font-size="11" font-weight="bold" fill="#9b1c1c">(1, 4)  [N≤3 < N*=4]</text>
+<circle cx="105.00" cy="394.54" r="6" fill="#c62828" stroke="#fff" stroke-width="1.3"/>
+<text x="115.00" y="390.54" text-anchor="start" font-size="11" font-weight="bold" fill="#9b1c1c">(1/4, 1/4) & strict  [N≤3 < N*=4]</text>
 <text x="557.40" y="324.43" font-size="11" fill="#1b5e20" text-anchor="middle">Triangle region</text>
 <text x="557.40" y="342.33" font-size="10" fill="#1b5e20" text-anchor="middle">(n=4 proved)</text>
 <text x="557.40" y="109.63" font-size="10.5" fill="#1f5aa6" text-anchor="middle">N*(a,b) ≥ 4 curve</text>
