@@ -37,6 +37,7 @@ The following three restrictions survived all our numerical checks (including 22
 ## Contents
 
 - **Paper:** [`paper/main.pdf`](paper/main.pdf) (source: [`paper/main.tex`](paper/main.tex)).
+- **Learning guides:** [`explanation/START_HERE.md`](explanation/START_HERE.md), [`background.md`](explanation/background.md), [`conjecture.md`](explanation/conjecture.md), [`counterexample.md`](explanation/counterexample.md), [`proof_explanation.md`](explanation/proof_explanation.md), [`lean_explanation.md`](explanation/lean_explanation.md), and [`glossary.md`](explanation/glossary.md).
 - **Lean 4 formalization:** [`lean/Conjecture.lean`](lean/Conjecture.lean), [`lean/Counterexample.lean`](lean/Counterexample.lean), and [`lean/SymmetricCounterexample.lean`](lean/SymmetricCounterexample.lean).
 - **Literature:** [`research/literature_review.md`](research/literature_review.md) and [`research/original_paper.md`](research/original_paper.md).
 
@@ -56,6 +57,14 @@ The following three restrictions survived all our numerical checks (including 22
 │       ├── generate_figures.py
 │       ├── f_along_line.svg
 │       └── parameter_region.svg
+├── explanation/
+│   ├── START_HERE.md
+│   ├── background.md
+│   ├── conjecture.md
+│   ├── counterexample.md
+│   ├── proof_explanation.md
+│   ├── lean_explanation.md
+│   └── glossary.md
 ├── lean/
 │   ├── lakefile.toml
 │   ├── lake-manifest.json

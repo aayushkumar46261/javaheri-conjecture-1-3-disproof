@@ -1,0 +1,25 @@
+# Glossary of Mathematical and Lean Terms
+
+- **Arrangement inequality:** An inequality comparing a sum over products of terms arranged in some cyclic order (like $\sum x_i^a x_{i+1}^b$) against a symmetric quantity independent of order.
+- **Axiom audit (`#print axioms`):** A Lean command that lists every foundational axiom a theorem depends on. Clean Mathlib proofs use only `propext`, `Classical.choice`, and `Quot.sound`.
+- **Boundary point (of the threshold):** A parameter pair $(a, b)$ where $(a + b - 1)^2 = 8ab \sin^2(\pi/n)$ holds with *equality* (e.g., `(1, 6)` at $n = 3$ and `(1, 4)` at $n = 4$).
+- **Counterexample:** A concrete object that satisfies **every** assumption of a universally quantified statement (`∀ x, P(x) → Q(x)`) while violating its conclusion (`¬ Q(x)`).
+- **Cyclic indexing (modulo $n$):** Wrapping index $n + 1$ back around to $1$ (or in 0-based `Fin n`, mapping `i` to `(i + 1) % n`).
+- **Descent lemma:** A theorem proving that if a property holds for size $k + 1$, then it must also hold for size $k$ (here, Proposition 4.1 of Javaheri 2026).
+- **Global maximum:** A point $x_0$ where $f(x) \le f(x_0)$ for *every* $x$ in the entire domain.
+- **Hessian / Quadratic form:** The matrix (or homogeneous degree-2 polynomial) built from second partial derivatives of a multivariable function, capturing its local curvature.
+- **Homogeneous function of degree $d$:** A function satisfying $F(\lambda x) = \lambda^d F(x)$ for all $\lambda > 0$.
+- **`IsGreatest S m`:** Lean/Mathlib predicate stating that $m \in S$ and every $n \in S$ satisfies $n \le m$ (i.e., $m$ is the maximum of $S$).
+- **Lake:** Lean 4’s build system and package manager (reads `lakefile.toml`, `lake-manifest.json`, and `lean-toolchain`).
+- **Lean 4:** An interactive theorem prover and programming language whose kernel mechanically checks mathematical proofs.
+- **Local maximum (strict):** A point $x_0$ where $f(x) < f(x_0)$ for all $x \neq x_0$ sufficiently close to $x_0$.
+- **Mathlib:** The community-maintained library of formalized mathematics for Lean 4.
+- **`N(a, b)` (`NVal`):** The largest positive integer $n$ such that Equation `(1.1)` holds for all nonnegative $n$-tuples.
+- **`N*(a, b)` (`NStar`):** The largest $n \ge 1$ such that $n = 1$ or $(a + b - 1)^2 \le 8ab \sin^2(\pi/n)$, derived from the second variation at $(1, \dots, 1)$.
+- **Rearrangement inequality:** Classical theorem of Hardy–Littlewood–Pólya stating that pairing two sequences in the same sorted order maximizes their inner product; gives Equation `(1.1)` when $a + b = 1$.
+- **Second variation:** The second derivative $\left.\frac{d^2}{d\varepsilon^2} F(x_0 + \varepsilon v)\right|_{\varepsilon=0}$ along a perturbation direction $v$.
+- **`sorry` / `admit`:** Placeholder tactics in Lean that temporarily accept an unproved goal. **Neither appears anywhere in this repository.**
+- **Strict interior (of the threshold):** A parameter pair $(a, b)$ where $(a + b - 1)^2 < 8ab \sin^2(\pi/n)$ holds *strictly* (e.g., `(2, 9)` at $n = 3$, since $100 < 108$).
+- **Supremum (`sSup`):** The least upper bound of a set of numbers; equals the maximum whenever the maximum exists.
+- **Triangle region:** The subset $\lbrace (a, b) \in [0, \infty)^2 : b \le a + 1, \enspace  a \le b + 1, \enspace  1 \le a + b\rbrace$ where Javaheri’s Proposition 3.1 proves `(1.1)` holds for $n = 4$.
+- **Weighted AM–GM inequality:** For $u, v \ge 0$ and $\alpha, \beta \ge 0$ with $\alpha + \beta = 1$, $u^\alpha v^\beta \le \alpha u + \beta v$.
