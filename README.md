@@ -34,17 +34,16 @@ The following three restrictions survived all our numerical checks (including 22
 - `SymmetricTriangleConjecture`: `N(a, a) = N*(a, a)` for `a > 1/2`.
 - `LargeNConjecture`: `N(a, b) = N*(a, b)` for `N*(a, b) ≥ 5` (`a + b ≠ 1`).
 
-## Where to Start
+## Contents
 
-- **New to this proof or learning real analysis?** Read [`explanation/START_HERE.md`](explanation/START_HERE.md).
-- **Formal academic paper:** [`paper/main.pdf`](paper/main.pdf) (source: [`paper/main.tex`](paper/main.tex)).
+- **Paper:** [`paper/main.pdf`](paper/main.pdf) (source: [`paper/main.tex`](paper/main.tex)).
 - **Lean 4 formalization:** [`lean/Conjecture.lean`](lean/Conjecture.lean), [`lean/Counterexample.lean`](lean/Counterexample.lean), and [`lean/SymmetricCounterexample.lean`](lean/SymmetricCounterexample.lean).
-- **Literature review & audit trail:** [`research/verification_report.md`](research/verification_report.md), [`research/literature_review.md`](research/literature_review.md), [`research/original_paper.md`](research/original_paper.md), and [`research/discovery_process.md`](research/discovery_process.md).
+- **Literature:** [`research/literature_review.md`](research/literature_review.md) and [`research/original_paper.md`](research/original_paper.md).
 
 ## Repository Structure
 
 ```text
-real-analysis-research/
+.
 ├── README.md
 ├── LICENSE
 ├── CITATION.cff
@@ -57,14 +56,6 @@ real-analysis-research/
 │       ├── generate_figures.py
 │       ├── f_along_line.svg
 │       └── parameter_region.svg
-├── explanation/
-│   ├── START_HERE.md
-│   ├── background.md
-│   ├── conjecture.md
-│   ├── counterexample.md
-│   ├── proof_explanation.md
-│   ├── lean_explanation.md
-│   └── glossary.md
 ├── lean/
 │   ├── lakefile.toml
 │   ├── lake-manifest.json
@@ -77,9 +68,7 @@ real-analysis-research/
 │       └── README.md
 └── research/
     ├── original_paper.md
-    ├── literature_review.md
-    ├── discovery_process.md
-    └── verification_report.md
+    └── literature_review.md
 ```
 
 ## Reproducing the Lean 4 Verification
